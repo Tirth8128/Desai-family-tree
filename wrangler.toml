@@ -1,0 +1,20 @@
+# Cloudflare Workers — static site.
+# Deploys to https://desai-family-tree.desaii.workers.dev/
+#
+#   node build.mjs            # builds public/ (only the files safe to publish)
+#   npx wrangler deploy
+#
+# The assets directory is ./public, never the repo root — the repo root holds
+# family-register.json, which must not be uploaded. See build.mjs.
+
+name = "desai-family-tree"
+compatibility_date = "2026-09-11"
+
+[assets]
+directory = "./public"
+
+# Unknown paths return a real 404. Deliberately NOT "single-page-application":
+# this site has no client-side routes, and the SPA fallback made every made-up
+# path — /family-register.json included — answer 200 with the whole page, which
+# reads like the file exists when it does not.
+not_found_handling = "none"
