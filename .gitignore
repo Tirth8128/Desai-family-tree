@@ -1,0 +1,19 @@
+# The readable master copy of the register. Never commit this.
+family-register.json
+
+# Built by build.mjs for Cloudflare deploys.
+public/
+
+# Wrangler local state
+.wrangler/
+node_modules/
+
+# Contact sheet — holds phone numbers and addresses once filled in.
+family-contacts.xlsx
+
+# Raw sources the dates were read out of. The chat export holds every message
+# anyone ever sent in the family group — it must never reach GitHub.
+WhatsApp Chat*
+Desai-Family-Dates.*
+desai-family-dates*.xlsx
+WhatsApp Image*

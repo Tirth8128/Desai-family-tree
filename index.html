@@ -2,18 +2,112 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Desai Family Tree | દેસાઈ કુટુંબ વૃક્ષ</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Sans+3:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Desai Vahi — દેસાઈ વહી</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#16233C">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2316233C'/><path d='M50 20v60M50 38l-18 12M50 38l18 12M50 58l-14 10M50 58l14 10' stroke='%23E4DCC6' stroke-width='6' stroke-linecap='round' fill='none'/></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Desai Vahi">
+<meta name="mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
 <style>
+:root{
+  --ink:#16233C; --ink-2:#2C3C5C; --ink-3:#5A6981;
+  --paper:#EDE7D8; --paper-2:#F6F2E8; --paper-3:#E0D8C4;
+  --madder:#A8323C; --marigold:#C8892A; --indigo:#3D5A8A; --sage:#6E7E63;
+  --rule:#CFC5AE;
+  --card:#FBF8F1;
+  --shadow:0 1px 2px rgba(22,35,60,.05), 0 4px 14px rgba(22,35,60,.06);
+  --shadow-lg:0 2px 6px rgba(22,35,60,.08), 0 12px 34px rgba(22,35,60,.12);
+
+  /* The app draws edge to edge, under the status bar at the top and the home
+     indicator at the bottom. Every top and bottom edge has to pay these back,
+     or content hides behind the clock and buttons stop being tappable. */
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+
+  --nav-h: 64px;
+}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:'Source Sans 3','Segoe UI',sans-serif;background:#FBF7F1;color:#3D3227}
-button{font-family:inherit;cursor:pointer}
-.gu *{font-family:'Noto Sans Gujarati','Source Sans 3',sans-serif!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Karla',system-ui,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:17px;line-height:1.5;
+  background-image:radial-gradient(circle at 1px 1px,rgba(22,35,60,.04) 1px,transparent 0);
+  background-size:22px 22px;
+  overscroll-behavior-y:none;
+}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+input,textarea,select{font:inherit;color:inherit}
+.gu{font-family:'Noto Sans Gujarati','Karla',sans-serif}
+.serif{font-family:'Fraunces',Georgia,serif}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--paper-3)}
+::-webkit-scrollbar-thumb{background:var(--ink-3);border-radius:5px}
+
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.rise{animation:rise .38s cubic-bezier(.2,.7,.3,1) both}
+.fade{animation:fade .25s ease both}
+
+/* ── layout helpers ───────────────────────
+   Classes, not inline styles: env() has to be resolved by the browser, and an
+   inline `padding` shorthand would silently overwrite these. build.mjs refuses
+   to build if anyone puts one on an element carrying these classes. */
+.safe-top{padding-top:var(--safe-t)}
+.safe-x{padding-left:var(--safe-l);padding-right:var(--safe-r)}
+.safe-bottom{padding-bottom:calc(var(--safe-b) + 44px)}
+.above-nav{padding-bottom:calc(var(--safe-b) + var(--nav-h) + 26px)}
+
+.topbar{position:sticky;top:0;z-index:60;background:var(--ink);
+  padding-top:var(--safe-t);box-shadow:0 1px 0 rgba(237,231,216,.14)}
+
+/* Every interactive row clears the target size that thumbs and unsteady
+   hands need. Half this family is over sixty. */
+.tap{min-height:52px}
+.press{transition:transform .12s ease, background-color .12s ease, box-shadow .12s ease}
+.press:active{transform:scale(.985)}
+.name{overflow-wrap:anywhere}
+
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow)}
+
+/* ── bottom navigation ──────────────────── */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:70;
+  background:rgba(22,35,60,.97);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+  padding-bottom:var(--safe-b);
+  padding-left:var(--safe-l);padding-right:var(--safe-r);
+  box-shadow:0 -1px 0 rgba(237,231,216,.16)}
+.nav-inner{max-width:760px;margin:0 auto;display:flex;height:var(--nav-h)}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:rgba(237,231,216,.6);font-size:11.5px;font-weight:600;letter-spacing:.01em;
+  transition:color .15s ease}
+.nav button[data-on="1"]{color:var(--marigold)}
+.nav svg{width:23px;height:23px;stroke-width:1.9;fill:none;stroke:currentColor;
+  stroke-linecap:round;stroke-linejoin:round}
+
+/* ── the printable poster ───────────────── */
+@media print{
+  @page{size:A2 landscape;margin:12mm}
+  body{background:#fff!important;background-image:none!important;font-size:11pt}
+  .no-print{display:none!important}
+  .print-only{display:block!important}
+  .poster-sheet{box-shadow:none!important;border:none!important;padding:0!important}
+}
+.print-only{display:none}
 </style>
 </head>
 <body>
@@ -21,420 +115,1678 @@ button{font-family:inherit;cursor:pointer}
 <script type="text/babel">
 const {useState,useEffect,useMemo,useRef,useCallback}=React;
 
-const DATA=[
-  {id:"chimanlal",name:"Chimanlal Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"champaben",nickname:""},
-  {id:"champaben",name:"Champaben Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"chimanlal",nickname:""},
-  {id:"jayantilal",name:"Jayantilal C Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"chimanlal",spouseId:"manjulaben",nickname:""},
-  {id:"manjulaben",name:"Manjulaben J Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"jayantilal",nickname:""},
-  {id:"jahwantlal",name:"Jahwantlal C Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"chimanlal",spouseId:"tarlaben",nickname:""},
-  {id:"tarlaben",name:"Tarlaben J Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"jahwantlal",nickname:""},
-  {id:"ramesh",name:"Rameshbhai C Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"chimanlal",spouseId:"aruna",nickname:""},
-  {id:"aruna",name:"Arunaben R Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"ramesh",nickname:""},
-  {id:"niranjan",name:"Niranjanbhai C Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"chimanlal",spouseId:"shobhana",nickname:""},
-  {id:"shobhana",name:"Shobhanaben N Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"niranjan",nickname:""},
-  {id:"ashwin",name:"Ashwinbhai C Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"chimanlal",spouseId:"neeta",nickname:""},
-  {id:"neeta",name:"Neetaben A Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"ashwin",nickname:""},
-  {id:"harshad",name:"Harshadbhai C Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"chimanlal",spouseId:"maya",nickname:""},
-  {id:"maya",name:"Mayaben H Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"harshad",nickname:""},
-  {id:"dilip",name:"Dilipbhai C Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"chimanlal",spouseId:null,nickname:""},
-  {id:"indira",name:"Indiraben Vinodkumar Shah",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"chimanlal",spouseId:"vinod",nickname:""},
-  {id:"vinod",name:"Vinodkumar Shah",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"indira",nickname:""},
-  {id:"usha",name:"Ushaben Jayendrakumar Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"chimanlal",spouseId:"jayendra",nickname:""},
-  {id:"jayendra",name:"Jayendrakumar Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"usha",nickname:""},
-  {id:"pratima",name:"Pratimaben Niranjankumar Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"chimanlal",spouseId:"niranjandesai",nickname:""},
-  {id:"rasiklal",name:"Rasiklal C Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"chimanlal",spouseId:"manjula_r",nickname:""},
-  {id:"manjula_r",name:"Manjula R Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"rasiklal",nickname:""},
-  {id:"parag",name:"Parag R Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"rasiklal",spouseId:"mona",nickname:""},
-  {id:"mona",name:"Mona P Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"parag",nickname:""},
-  {id:"mayur",name:"Mayur R Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"rasiklal",spouseId:"archana",nickname:""},
-  {id:"archana",name:"Archana M Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"mayur",nickname:""},
-  {id:"kalpesh",name:"Kalpesh R Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"rasiklal",spouseId:null,nickname:""},
-  {id:"atul",name:"Atul R Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"rasiklal",spouseId:null,nickname:""},
-  {id:"parth",name:"Parth P Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"parag",spouseId:"krupali",nickname:""},
-  {id:"krupali",name:"Krupali P Dehade",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"parth",nickname:""},
-  {id:"tirth",name:"Tirth P Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"parag",spouseId:"nidhi",nickname:""},
-  {id:"nidhi",name:"Nidhi T Gandhi",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"tirth",nickname:""},
-  {id:"aanya",name:"Aanya P Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"parth",spouseId:null,nickname:""},
-  {id:"hely",name:"Hely M Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"mayur",spouseId:null,nickname:""},
-  {id:"pushti",name:"Pushti M Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"mayur",spouseId:null,nickname:""},
-  {id:"niranjandesai",name:"Niranjan Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"pratima",nickname:""},
-  {id:"sunil",name:"Sunilbhai J Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"jayantilal",spouseId:"jagruti",nickname:""},
-  {id:"jagruti",name:"Jagruti S Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"sunil",nickname:""},
-  {id:"akshay",name:"Akshay J Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"jayantilal",spouseId:"sangeeta",nickname:""},
-  {id:"sangeeta",name:"Sangeeta A Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"akshay",nickname:""},
-  {id:"parthiv",name:"Parthiv S Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"sunil",spouseId:null,nickname:""},
-  {id:"khusali",name:"Khusali A Shah",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"akshay",spouseId:"arpan",nickname:""},
-  {id:"arpan",name:"Arpan Shah",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"khusali",nickname:""},
-  {id:"hiteshi",name:"Hiteshi A Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"akshay",spouseId:null,nickname:""},
-  {id:"nikhil",name:"Nikhil J Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"jahwantlal",spouseId:"vibhuti",nickname:""},
-  {id:"vibhuti",name:"Vibhuti N Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"nikhil",nickname:""},
-  {id:"muniben",name:"Muniben J Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"jahwantlal",spouseId:null,nickname:""},
-  {id:"shina",name:"Shina R Modi",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"nikhil",spouseId:"rushin",nickname:""},
-  {id:"rushin",name:"Rushin Modi",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"shina",nickname:""},
-  {id:"purvansh",name:"Purvansh R Modi",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"shina",spouseId:null,nickname:""},
-  {id:"gopi",name:"Gopi Bipinkumar Patel",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"ramesh",spouseId:"bipin",nickname:""},
-  {id:"bipin",name:"Bipinkumar Patel",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"gopi",nickname:""},
-  {id:"trupti",name:"Trupti J Chokshi",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"ramesh",spouseId:"jignesh_chokshi",nickname:""},
-  {id:"jignesh_chokshi",name:"Jignesh Chokshi",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"trupti",nickname:""},
-  {id:"sejal",name:"Sejal A Shah",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"ramesh",spouseId:"ajay",nickname:""},
-  {id:"ajay",name:"Ajaykumar Shah",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"sejal",nickname:""},
-  {id:"pinal",name:"Pinal Ketulkumar Shah",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"ramesh",spouseId:"ketul",nickname:""},
-  {id:"ketul",name:"Ketulkumar Shah",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"pinal",nickname:""},
-  {id:"darshita",name:"Darshita X Patel",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"gopi",spouseId:"x_patel1",nickname:""},
-  {id:"x_patel1",name:"X Patel",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"darshita",nickname:""},
-  {id:"harshil",name:"Harshil B Patel",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"gopi",spouseId:"x_harshil",nickname:""},
-  {id:"x_harshil",name:"X Harshil Patel",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"harshil",nickname:""},
-  {id:"alay",name:"Alay J Chokshi",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"trupti",spouseId:null,nickname:""},
-  {id:"avi",name:"Avi J Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"trupti",spouseId:null,nickname:""},
-  {id:"zeel",name:"Zeel A Shah",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"sejal",spouseId:null,nickname:""},
-  {id:"niket",name:"Niket K Shah",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"pinal",spouseId:null,nickname:""},
-  {id:"saket",name:"Saket K Shah",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"pinal",spouseId:null,nickname:""},
-  {id:"sonal",name:"Sonal N Shah",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"niranjan",spouseId:"nilesh",nickname:""},
-  {id:"nilesh",name:"Nileshkumar Shah",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"sonal",nickname:""},
-  {id:"mitul",name:"Mitul N Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"niranjan",spouseId:"madhvi",nickname:""},
-  {id:"madhvi",name:"Madhvi M Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"mitul",nickname:""},
-  {id:"gopal",name:"Gopal N Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"niranjan",spouseId:null,nickname:""},
-  {id:"sariya",name:"Sariya N Shah",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"sonal",spouseId:null,nickname:""},
-  {id:"shlok",name:"Shlok N Shah",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"sonal",spouseId:null,nickname:""},
-  {id:"rutvi",name:"Rutvi M Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"mitul",spouseId:null,nickname:""},
-  {id:"riyan",name:"Riyan M Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"mitul",spouseId:null,nickname:""},
-  {id:"sujal",name:"Sujal A Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"ashwin",spouseId:"shreya",nickname:""},
-  {id:"shreya",name:"Shreya S Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"sujal",nickname:""},
-  {id:"pintu",name:"Pintu A Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"ashwin",spouseId:"zarna",nickname:""},
-  {id:"zarna",name:"Zarna P Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"pintu",nickname:""},
-  {id:"ashray",name:"Ashray S Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"sujal",spouseId:null,nickname:""},
-  {id:"brinda",name:"Brinda P Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"pintu",spouseId:null,nickname:""},
-  {id:"chaki",name:"Chaki Jigneshkumar Shah",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"harshad",spouseId:"jignesh_shah",nickname:""},
-  {id:"jignesh_shah",name:"Jigneshkumar Shah",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"chaki",nickname:""},
-  {id:"kajal",name:"Kajal A Shah",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"harshad",spouseId:"atit",nickname:""},
-  {id:"atit",name:"Atitkumar Shah",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"kajal",nickname:""},
-  {id:"yahvi",name:"Yahvi J Shah",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"chaki",spouseId:null,nickname:""},
-  {id:"yashvi",name:"Yashvi J Shah",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"chaki",spouseId:null,nickname:""},
-  {id:"radha",name:"Radha Atitkumar Shah",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"kajal",spouseId:null,nickname:""},
-  {id:"kartik",name:"Kartik V Shah",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"indira",spouseId:"bijal",nickname:""},
-  {id:"bijal",name:"Bijal K Shah",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"kartik",nickname:""},
-  {id:"rakesh",name:"Rakesh V Shah",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"indira",spouseId:"janki",nickname:""},
-  {id:"janki",name:"Janki R Shah",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"rakesh",nickname:""},
-  {id:"nilima",name:"Nilima Dilipkumar Shah",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"indira",spouseId:"dilipkumar",nickname:""},
-  {id:"dilipkumar",name:"Dilipkumar Shah",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"nilima",nickname:""},
-  {id:"pinky",name:"Pinky Ambarkumar Modi",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"indira",spouseId:"ambar",nickname:""},
-  {id:"ambar",name:"Ambarkumar Modi",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"pinky",nickname:""},
-  {id:"drashati",name:"Drashati Het Shah",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"kartik",spouseId:"het",nickname:""},
-  {id:"het",name:"Het Shah",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"drashati",nickname:""},
-  {id:"chintu",name:"Chintu D Shah",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"nilima",spouseId:null,nickname:""},
-  {id:"dolly",name:"Dolly X Sarap",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"nilima",spouseId:"x_sarap",nickname:""},
-  {id:"x_sarap",name:"X Sarap",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"dolly",nickname:""},
-  {id:"x_ambar",name:"X Ambarkumar Modi",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"pinky",spouseId:null,nickname:""},
-  {id:"nanu",name:"Nanu Ambarkumar Modi",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"pinky",spouseId:null,nickname:""},
-  {id:"ashish",name:"Ashish J Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"usha",spouseId:"swetal",nickname:""},
-  {id:"swetal",name:"Swetal A Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"ashish",nickname:""},
-  {id:"saumil",name:"Saumil J Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"usha",spouseId:"saimy",nickname:""},
-  {id:"saimy",name:"Saimy S Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"saumil",nickname:""},
-  {id:"vishesh",name:"Vishesh A Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"ashish",spouseId:null,nickname:""},
-  {id:"hirvi",name:"Hirvi S Desai",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"saumil",spouseId:null,nickname:""},
-  {id:"x_saumil",name:"X S Desai",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"saumil",spouseId:null,nickname:""},
-  {id:"sneha",name:"Sneha Vinaykumar Ghosh",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"pratima",spouseId:"vinay",nickname:""},
-  {id:"vinay",name:"Vinaykumar Ghosh",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"sneha",nickname:""},
-  {id:"megha",name:"Megha X Patel",gender:"female",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"pratima",spouseId:"x_megha",nickname:""},
-  {id:"x_megha",name:"X Patel",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:null,spouseId:"megha",nickname:""},
-  {id:"x_sneha",name:"X Vinaykumar Ghosh",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"sneha",spouseId:null,nickname:""},
-  {id:"x_meghachild",name:"X X Patel",gender:"male",birthYear:"",deathYear:"",relation:"",notes:"",photo:null,parentId:"megha",spouseId:null,nickname:""},];
+/* ══════════════════════════════════════════
+   FAMILY REGISTER
+   Edit family-register.json, then re-lock with encrypt.html.
+   p = parent's id   s = spouse's id (set on BOTH)
+   ══════════════════════════════════════════ */
+const VAULT={"v":1,"salt":"dVhglzV/+sxJuv+HXS4NvA==","iv":"KpLAouM/B82Ctcb9","iter":250000,"data":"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"};
 
-function calcRelation(meId,targetId,pm){
-  if(!meId||!targetId||!pm[meId]||!pm[targetId])return"";
-  if(meId===targetId)return"Me / હું";
-  const m=pm[targetId].gender==="male",iAmMale=pm[meId].gender==="male";
-  function chain(id){const c=[];let cur=id;const v=new Set();while(cur&&pm[cur]&&!v.has(cur)){v.add(cur);c.push(cur);cur=pm[cur].parentId;}return c;}
-  function fb(a,b){const ac=chain(a),bc=chain(b),aS={};ac.forEach((id,i)=>aS[id]=i);for(let i=0;i<bc.length;i++){if(aS[bc[i]]!==undefined)return{up:aS[bc[i]],down:i,aPath:ac.slice(0,aS[bc[i]]+1),bPath:bc.slice(0,i+1)};}return null;}
-  function bL(up,dn,aP,bP){
-    if(up===1&&dn===0)return m?"Father / પિતા":"Mother / માતા";
-    if(up===0&&dn===1)return m?"Son / દીકરો":"Daughter / દીકરી";
-    if(up===2&&dn===0){const pg=pm[aP[1]]?.gender;return pg==="male"?(m?"Grandfather / દાદા":"Grandmother / દાદી"):(m?"Grandfather / નાના":"Grandmother / નાની");}
-    if(up===0&&dn===2)return m?"Grandson / પૌત્ર":"Granddaughter / પૌત્રી";
-    if(up===3&&dn===0)return m?"Great Grandfather / વડદાદા":"Great Grandmother / વડદાદી";
-    if(up===0&&dn===3)return m?"Great Grandson / પ્રપૌત્ર":"Great Granddaughter / પ્રપૌત્રી";
-    if(up===1&&dn===1)return m?"Brother / ભાઈ":"Sister / બહેન";
-    if(up===2&&dn===1){const pg=pm[aP[1]]?.gender;return pg==="male"?(m?"Uncle / કાકા":"Aunt / ફોઈ"):(m?"Uncle / મામા":"Aunt / માસી");}
-    if(up===1&&dn===2){const sg=pm[bP[1]]?.gender;return sg==="male"?(m?"Nephew / ભત્રીજો":"Niece / ભત્રીજી"):(m?"Nephew / ભાણેજ":"Niece / ભાણી");}
-    if(up===2&&dn===2){const pg=pm[aP[1]]?.gender;return pg==="male"?(m?"Cousin / પિતરાઈ ભાઈ":"Cousin / પિતરાઈ બહેન"):(m?"Cousin / મામેરો ભાઈ":"Cousin / મામેરી બહેન");}
-    if(up===3&&dn===1)return m?"Grand Uncle / મોટા દાદા":"Grand Aunt / મોટી દાદી";
-    if(up===3&&dn===2){const pg=pm[aP[1]]?.gender;return pg==="male"?(m?"Father's Cousin / કાકા":"Father's Cousin / ફોઈ"):(m?"Mother's Cousin / મામા":"Mother's Cousin / માસી");}
-    if(up===3&&dn===3)return m?"Second Cousin / દૂરના ભાઈ":"Second Cousin / દૂરની બહેન";
-    if(up===1&&dn===3)return m?"Grand Nephew / ભત્રીજાનો દીકરો":"Grand Niece / ભત્રીજાની દીકરી";
-    if(up===2&&dn===3)return m?"Cousin's Son / પિતરાઈનો દીકરો":"Cousin's Daughter / પિતરાઈની દીકરી";
-    if(up===4&&dn===2)return m?"Grandfather's Cousin / દાદા":"Grandmother's Cousin / દાદી";
-    if(up===4&&dn===3)return m?"Father's Second Cousin / કાકા":"Father's Second Cousin / ફોઈ";
-    if(up===4&&dn===4)return m?"Third Cousin / દૂરના ભાઈ":"Third Cousin / દૂરની બહેન";
-    return m?"Relative / સગો":"Relative / સગી";
-  }
-  function sL(up,dn,aP,rg){
-    if(up===1&&dn===0)return m?"Father / પિતા":"Mother / માતા";
-    if(up===2&&dn===0){const pg=pm[aP[1]]?.gender;return pg==="male"?(m?"Grandfather / દાદા":"Grandmother / દાદી"):(m?"Grandfather / નાના":"Grandmother / નાની");}
-    if(up===3&&dn===0)return m?"Great Grandfather / વડદાદા":"Great Grandmother / વડદાદી";
-    if(up===1&&dn===1)return m?"Brother-in-law / બનેવી":"Sister-in-law / ભાભી";
-    if(up===2&&dn===1){const pg=pm[aP[1]]?.gender;if(pg==="male")return m?"Uncle / ફુઆ":"Aunt / કાકી";return m?"Uncle / માસા":"Aunt / મામી";}
-    if(up===3&&dn===1)return m?"Grand Uncle / મોટા દાદા":"Grand Aunt / મોટી દાદી";
-    if(up===3&&dn===2){const pg=pm[aP[1]]?.gender;return pg==="male"?(m?"Father's Cousin's Spouse / ફુઆ":"Father's Cousin's Spouse / કાકી"):(m?"Mother's Cousin's Spouse / માસા":"Mother's Cousin's Spouse / મામી");}
-    if(up===0&&dn===1)return m?"Son-in-law / જમાઈ":"Daughter-in-law / વહુ";
-    if(up===0&&dn===2)return m?"Grandson-in-law / પૌત્ર જમાઈ":"Granddaughter-in-law / પૌત્રવધૂ";
-    if(up===1&&dn===2)return m?"Nephew-in-law / ભત્રીજા જમાઈ":"Niece-in-law / ભત્રીજી વહુ";
-    if(up===2&&dn===2)return m?"Cousin-in-law / પિતરાઈ":"Cousin-in-law / પિતરાઈ";
-    if(up===2&&dn===3)return m?"Cousin's Son-in-law / જમાઈ":"Cousin's Daughter-in-law / વહુ";
-    if(up===4&&dn===2)return m?"Grandfather's Cousin's Spouse / દાદા":"Grandmother's Cousin's Spouse / દાદી";
-    if(up===4&&dn===3)return m?"Relative / ફુઆ":"Relative / કાકી";
-    return m?"Relative / સગો":"Relative / સગી";
-  }
-  if(pm[meId].spouseId===targetId)return m?"Husband / પતિ":"Wife / પત્ની";
-  let spOf=null;
-  for(const p of Object.values(pm)){
-    if((p.spouseId===targetId||pm[targetId].spouseId===p.id)&&p.id!==targetId){
-      const r=fb(meId,p.id);if(r){spOf={...r,rid:p.id};break;}
-    }
-  }
-  const blood=fb(meId,targetId);
-  if(spOf)return sL(spOf.up,spOf.down,spOf.aPath,pm[spOf.rid]?.gender);
-  if(blood)return bL(blood.up,blood.down,blood.aPath,blood.bPath);
-  if(pm[meId].spouseId){
-    const sp=pm[meId].spouseId,r=fb(sp,targetId);
-    if(r){const{up,down}=r;
-      if(up===1&&down===0)return m?"Father-in-law / સસરા":"Mother-in-law / સાસુ";
-      if(up===0&&down===1)return m?"Son / દીકરો":"Daughter / દીકરી";
-      if(up===0&&down===2)return m?"Grandson / પૌત્ર":"Granddaughter / પૌત્રી";
-      if(up===2&&down===0)return m?"Grandfather-in-law / દાદા સસરા":"Grandmother-in-law / દાદી સાસુ";
-      if(up===3&&down===0)return m?"Great Grandfather-in-law / વડદાદા":"Great Grandmother-in-law / વડદાદી";
-      if(up===1&&down===1){if(iAmMale)return m?"Brother-in-law / સાળો":"Sister-in-law / સાળી";return m?"Brother-in-law / દિયર":"Sister-in-law / નણંદ";}
-      if(up===2&&down===1)return m?"Spouse's Uncle / સસરાના ભાઈ":"Spouse's Aunt / સસરાની બહેન";
-      if(up===1&&down===2)return m?"Nephew / ભત્રીજો":"Niece / ભત્રીજી";
-      if(up===2&&down===2)return m?"Spouse's Cousin / સગો":"Spouse's Cousin / સગી";
-      return m?"In-law / સગો":"In-law / સગી";
-    }
-    for(const p of Object.values(pm)){
-      if((p.spouseId===targetId||pm[targetId].spouseId===p.id)&&p.id!==targetId){
-        const r2=fb(sp,p.id);
-        if(r2){const{up,down}=r2;
-          if(up===1&&down===0)return m?"Father-in-law / સસરા":"Mother-in-law / સાસુ";
-          if(up===1&&down===1){if(iAmMale)return m?"Co-brother / વેવાઈ":"Co-sister / વેવાણ";return m?"Brother-in-law / જેઠ":"Sister-in-law / જેઠાણી";}
-          if(up===0&&down===1)return m?"Son-in-law / જમાઈ":"Daughter-in-law / વહુ";
-          return m?"In-law / સગો":"In-law / સગી";
-        }
-      }
-    }
-  }
-  return"Family / પરિવાર";
+/* ── unlock ──────────────────────────────
+   Data is AES-256-GCM encrypted. Without the
+   password this file is meaningless, even to
+   someone reading the page source.
+   ─────────────────────────────────────── */
+let DATA=[];
+
+async function unlock(pw){
+  const enc=new TextEncoder();
+  const base=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]);
+  const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const key=await crypto.subtle.deriveKey(
+    {name:"PBKDF2",salt:b(VAULT.salt),iterations:VAULT.iter,hash:"SHA-256"},
+    base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:b(VAULT.iv)},key,b(VAULT.data));
+  return JSON.parse(new TextDecoder().decode(plain));
 }
 
-const byB=(a,b)=>(parseInt(a.birthYear)||99999)-(parseInt(b.birthYear)||99999);
+function Lock({onOpen}){
+  const [pw,setPw]=useState("");
+  const [err,setErr]=useState("");
+  const [busy,setBusy]=useState(false);
+  const [lang,setLang]=useState("en");
+  const T=lang==="gu"
+    ?{h:"દેસાઈ વહી",s:"કુટુંબની નોંધપોથી",l:"પરિવારનો પાસવર્ડ",b:"ખોલો",w:"ખૂલે છે…",e:"પાસવર્ડ ખોટો છે",n:"પાસવર્ડ પરિવારના સભ્ય પાસેથી મળશે.",g:"English"}
+    :{h:"Desai Vahi",s:"The family register",l:"Family password",b:"Open",w:"Opening…",e:"That password doesn't work",n:"Ask anyone in the family for the password.",g:"ગુજરાતી"};
+
+  const go=async e=>{
+    e&&e.preventDefault();
+    if(!pw||busy)return;
+    setBusy(true);setErr("");
+    try{
+      const d=await unlock(pw.trim());
+      try{sessionStorage.setItem("dv-k",pw.trim())}catch{}
+      onOpen(d);
+    }catch{setErr(T.e);setBusy(false)}
+  };
+
+  return <div style={{minHeight:"100vh",background:"var(--ink)",color:"var(--paper)",
+    display:"flex",alignItems:"center",justifyContent:"center",
+    padding:"calc(var(--safe-t) + 24px) calc(var(--safe-r) + 24px) calc(var(--safe-b) + 24px) calc(var(--safe-l) + 24px)"}}>
+    <div style={{width:"100%",maxWidth:380}}>
+      <div style={{display:"flex",justifyContent:"flex-end",marginBottom:28}}>
+        <button onClick={()=>setLang(l=>l==="en"?"gu":"en")} className={"press "+(lang==="en"?"gu":"")}
+          style={{border:"1px solid rgba(237,231,216,.32)",borderRadius:999,padding:"11px 16px",minHeight:46,
+            fontSize:14,fontWeight:600,color:"var(--paper)"}}>{T.g}</button>
+      </div>
+      <svg width="46" height="46" viewBox="0 0 100 100" style={{marginBottom:20}}>
+        <path d="M50 18v64M50 38L30 52M50 38l20 14M50 60L34 72M50 60l16 12" stroke="var(--marigold)"
+          strokeWidth="5" strokeLinecap="round" fill="none"/>
+        <circle cx="50" cy="14" r="6" fill="var(--madder)"/>
+      </svg>
+      <h1 className={"serif "+(lang==="gu"?"gu":"")} style={{fontSize:31,fontWeight:600,letterSpacing:"-.02em",lineHeight:1.1}}>{T.h}</h1>
+      <p className={lang==="gu"?"gu":""} style={{fontSize:15.5,opacity:.6,marginTop:6}}>{T.s}</p>
+      <form onSubmit={go} style={{marginTop:30}}>
+        <label className={lang==="gu"?"gu":""} style={{display:"block",fontSize:13.5,opacity:.72,marginBottom:8,fontWeight:600}}>{T.l}</label>
+        <input type="password" value={pw} autoFocus autoComplete="current-password"
+          onChange={e=>{setPw(e.target.value);setErr("")}}
+          style={{width:"100%",padding:"15px 16px",fontSize:17,letterSpacing:".08em",
+            background:"rgba(237,231,216,.1)",color:"var(--paper)",borderRadius:10,
+            border:`1px solid ${err?"var(--madder)":"rgba(237,231,216,.3)"}`,outline:"none"}}/>
+        {err&&<p className={lang==="gu"?"gu":""} style={{color:"#E8828A",fontSize:14.5,marginTop:10}}>{err}</p>}
+        <button type="submit" disabled={!pw||busy} className={"press "+(lang==="gu"?"gu":"")}
+          style={{width:"100%",marginTop:16,padding:"15px",fontSize:17,fontWeight:700,borderRadius:10,minHeight:52,
+            background:pw&&!busy?"var(--marigold)":"rgba(237,231,216,.16)",
+            color:pw&&!busy?"var(--ink)":"rgba(237,231,216,.5)",
+            cursor:pw&&!busy?"pointer":"default"}}>{busy?T.w:T.b}</button>
+      </form>
+      <p className={lang==="gu"?"gu":""} style={{fontSize:13.5,opacity:.45,marginTop:26,lineHeight:1.55}}>{T.n}</p>
+    </div>
+  </div>;
+}
+
+function Root(){
+  const [ready,setReady]=useState(false);
+  const [tried,setTried]=useState(false);
+  useEffect(()=>{
+    let k=null;try{k=sessionStorage.getItem("dv-k")}catch{}
+    if(!k){setTried(true);return}
+    unlock(k).then(d=>{DATA=d;setReady(true)}).catch(()=>{
+      try{sessionStorage.removeItem("dv-k")}catch{};setTried(true)});
+  },[]);
+  if(ready)return <App/>;
+  if(!tried)return <div style={{minHeight:"100vh",background:"var(--ink)"}}/>;
+  return <Lock onOpen={d=>{DATA=d;setReady(true)}}/>;
+}
+/* ── Gujarati relationship engine ───────── */
+function relate(meId,tId,M){
+  if(!meId||!tId||!M[meId]||!M[tId])return null;
+  if(meId===tId)return{en:"You",gu:"તમે",self:true};
+  const m=M[tId].g==="male", iM=M[meId].g==="male";
+  const R=(en,gu)=>({en,gu});
+  const up=id=>{const c=[];let x=id,v=new Set();while(x&&M[x]&&!v.has(x)){v.add(x);c.push(x);x=M[x].p}return c};
+  function blood(a,b){const A=up(a),B=up(b),ix={};A.forEach((id,i)=>ix[id]=i);
+    for(let i=0;i<B.length;i++)if(ix[B[i]]!==undefined)return{u:ix[B[i]],d:i,A:A.slice(0,ix[B[i]]+1),B:B.slice(0,i+1)};return null}
+
+  function bl(u,d,A,B){
+    const pg=A[1]?M[A[1]].g:null, sg=B[1]?M[B[1]].g:null;
+    if(u===1&&d===0)return m?R("Father","પિતા"):R("Mother","માતા");
+    if(u===0&&d===1)return m?R("Son","દીકરો"):R("Daughter","દીકરી");
+    if(u===2&&d===0)return pg==="male"?(m?R("Grandfather","દાદા"):R("Grandmother","દાદી")):(m?R("Grandfather","નાના"):R("Grandmother","નાની"));
+    if(u===0&&d===2)return m?R("Grandson","પૌત્ર"):R("Granddaughter","પૌત્રી");
+    if(u===3&&d===0)return m?R("Great-grandfather","વડદાદા"):R("Great-grandmother","વડદાદી");
+    if(u===0&&d===3)return m?R("Great-grandson","પ્રપૌત્ર"):R("Great-granddaughter","પ્રપૌત્રી");
+    if(u===4&&d===0)return m?R("Great-great-grandfather","પરવડદાદા"):R("Great-great-grandmother","પરવડદાદી");
+    if(u===0&&d===4)return m?R("Great-great-grandson","પ્રપૌત્ર"):R("Great-great-granddaughter","પ્રપૌત્રી");
+    if(u===1&&d===1)return m?R("Brother","ભાઈ"):R("Sister","બહેન");
+    if(u===2&&d===1)return pg==="male"?(m?R("Uncle","કાકા"):R("Aunt","ફોઈ")):(m?R("Uncle","મામા"):R("Aunt","માસી"));
+    if(u===1&&d===2)return sg==="male"?(m?R("Nephew","ભત્રીજો"):R("Niece","ભત્રીજી")):(m?R("Nephew","ભાણેજ"):R("Niece","ભાણી"));
+    if(u===2&&d===2)return pg==="male"?(m?R("Cousin","પિતરાઈ ભાઈ"):R("Cousin","પિતરાઈ બહેન")):(m?R("Cousin","મામેરો ભાઈ"):R("Cousin","મામેરી બહેન"));
+    if(u===3&&d===1)return m?R("Grand-uncle","મોટા દાદા"):R("Grand-aunt","મોટી દાદી");
+    if(u===1&&d===3)return m?R("Grand-nephew","ભત્રીજાનો દીકરો"):R("Grand-niece","ભત્રીજાની દીકરી");
+    if(u===3&&d===2)return pg==="male"?(m?R("Father's cousin","કાકા"):R("Father's cousin","ફોઈ")):(m?R("Mother's cousin","મામા"):R("Mother's cousin","માસી"));
+    if(u===2&&d===3)return m?R("Cousin's son","પિતરાઈનો દીકરો"):R("Cousin's daughter","પિતરાઈની દીકરી");
+    if(u===3&&d===3)return m?R("Second cousin","દૂરના ભાઈ"):R("Second cousin","દૂરની બહેન");
+    if(u===4&&d===1)return m?R("Great-grand-uncle","વડદાદાના ભાઈ"):R("Great-grand-aunt","વડદાદાની બહેન");
+    if(u===4&&d===2)return m?R("Grandfather's cousin","દાદા"):R("Grandmother's cousin","દાદી");
+    if(u===4&&d===3)return m?R("Father's second cousin","કાકા"):R("Father's second cousin","ફોઈ");
+    if(u===4&&d===4)return m?R("Third cousin","દૂરના ભાઈ"):R("Third cousin","દૂરની બહેન");
+    if(u===2&&d===4)return m?R("Cousin's grandson","પિતરાઈનો પૌત્ર"):R("Cousin's granddaughter","પિતરાઈની પૌત્રી");
+    if(u===3&&d===4)return m?R("Second cousin's son","દૂરના ભાઈનો દીકરો"):R("Second cousin's daughter","દૂરના ભાઈની દીકરી");
+    if(u===1&&d===4)return m?R("Great-grand-nephew","ભત્રીજાનો પૌત્ર"):R("Great-grand-niece","ભત્રીજાની પૌત્રી");
+    return m?R("Relative","સગો"):R("Relative","સગી");
+  }
+  function sl(u,d,A){
+    const pg=A[1]?M[A[1]].g:null;
+    if(u===1&&d===0)return m?R("Father","પિતા"):R("Mother","માતા");
+    if(u===2&&d===0)return pg==="male"?(m?R("Grandfather","દાદા"):R("Grandmother","દાદી")):(m?R("Grandfather","નાના"):R("Grandmother","નાની"));
+    if(u===3&&d===0)return m?R("Great-grandfather","વડદાદા"):R("Great-grandmother","વડદાદી");
+    if(u===1&&d===1)return m?R("Brother-in-law","બનેવી"):R("Sister-in-law","ભાભી");
+    if(u===2&&d===1)return pg==="male"?(m?R("Uncle","ફુઆ"):R("Aunt","કાકી")):(m?R("Uncle","માસા"):R("Aunt","મામી"));
+    if(u===0&&d===1)return m?R("Son-in-law","જમાઈ"):R("Daughter-in-law","વહુ");
+    if(u===0&&d===2)return m?R("Grandson-in-law","પૌત્ર જમાઈ"):R("Granddaughter-in-law","પૌત્રવધૂ");
+    /* Looking down the other way: the elders seeing who their great-grandchildren
+       married. Without these, Chimanlal had no word for Nidhi or Krupali. */
+    if(u===0&&d===3)return m?R("Great-grandson-in-law","પ્રપૌત્ર જમાઈ"):R("Great-granddaughter-in-law","પ્રપૌત્રવધૂ");
+    if(u===0&&d===4)return m?R("Great-great-grandson-in-law","પરપૌત્ર જમાઈ"):R("Great-great-granddaughter-in-law","પરપૌત્રવધૂ");
+    if(u===1&&d===2)return m?R("Nephew-in-law","ભત્રીજા જમાઈ"):R("Niece-in-law","ભત્રીજી વહુ");
+    if(u===3&&d===1)return m?R("Grand-uncle","મોટા દાદા"):R("Grand-aunt","મોટી દાદી");
+    if(u===3&&d===2)return pg==="male"?(m?R("Father's cousin's husband","ફુઆ"):R("Father's cousin's wife","કાકી")):(m?R("Mother's cousin's husband","માસા"):R("Mother's cousin's wife","મામી"));
+    if(u===2&&d===2)return m?R("Cousin's husband","પિતરાઈ બનેવી"):R("Cousin's wife","પિતરાઈ ભાભી");
+    if(u===2&&d===3)return m?R("Cousin's son-in-law","જમાઈ"):R("Cousin's daughter-in-law","વહુ");
+    /* These used to fall through to a bare "Relative". They are common at this
+       depth — anyone married to a second cousin landed there. */
+    if(u===3&&d===3)return m?R("Second cousin's husband","દૂરના બનેવી"):R("Second cousin's wife","દૂરની ભાભી");
+    if(u===1&&d===3)return m?R("Grand-niece's husband","ભત્રીજીનો જમાઈ"):R("Grand-nephew's wife","ભત્રીજાની વહુ");
+    if(u===2&&d===4)return m?R("Cousin's grandson-in-law","પિતરાઈનો પૌત્ર જમાઈ"):R("Cousin's granddaughter-in-law","પિતરાઈની પૌત્રવધૂ");
+    if(u===4&&d===4)return m?R("Third cousin's husband","દૂરના બનેવી"):R("Third cousin's wife","દૂરની ભાભી");
+    if(u===4&&d===2)return m?R("Relative","દાદા"):R("Relative","દાદી");
+    if(u===4&&d===3)return m?R("Relative","ફુઆ"):R("Relative","કાકી");
+    return m?R("Relative","સગો"):R("Relative","સગી");
+  }
+
+  if(M[meId].s===tId)return m?R("Husband","પતિ"):R("Wife","પત્ની");
+  let so=null;
+  for(const k in M){const p=M[k];
+    if(p.id!==tId&&(p.s===tId||M[tId].s===p.id)){const r=blood(meId,p.id);if(r){so={...r,rid:p.id};break}}}
+  const bd=blood(meId,tId);
+  if(so)return sl(so.u,so.d,so.A);
+  if(bd)return bl(bd.u,bd.d,bd.A,bd.B);
+  const sp=M[meId].s;
+  if(sp){
+    /* ── married into the family ──────────────────────────────────
+       A woman who marries in takes her husband's people as her own and uses
+       his words for them: his grandfather is દાદા, his uncle કાકા, his niece
+       ભત્રીજી. Gujarati keeps separate words only where her standing differs
+       from his — his parents, his brothers and sisters, and the men and women
+       those siblings married. Those are handled below; everything else defers
+       to the term he himself would use, which is why this delegates to bl()
+       and sl() rather than listing another twenty cases.
+       ──────────────────────────────────────────────────────────── */
+    const order=Object.keys(M);
+
+    /* જેઠ for the husband's elder brother, દિયર for a younger one — the word
+       carries the age, so we have to decide. Dates settle it where we have
+       them. Among siblings the register lists eldest first, so position is a
+       fair stand-in. Between cousins it is not, and there we default to the
+       elder form: addressing an elder as દિયર is a genuine discourtesy, while
+       the reverse is merely formal. This sharpens on its own as dob fills in. */
+    const elderThan=(a,b,siblings)=>{
+      const ya=parseInt(String((M[a]||{}).dob||"").slice(0,4));
+      const yb=parseInt(String((M[b]||{}).dob||"").slice(0,4));
+      if(ya&&yb&&ya!==yb)return ya<yb;
+      if(siblings)return order.indexOf(a)<order.indexOf(b);
+      return true;
+    };
+
+    /* એક પેઢી દૂર: a cousin of the husband is addressed as a brother would be,
+       with પિતરાઈ (first cousin) or દૂરના (second) in front. */
+    const gu=(u,fem)=>u===1?"":u===2?"પિતરાઈ ":(fem?"દૂરની ":"દૂરના ");
+    const en=u=>u===1?"":u===2?"cousin ":"second cousin ";
+
+    /* the husband's (or wife's) brothers and sisters */
+    const sibOfSpouse=(u,tid)=>{
+      if(iM)return m?R("Wife's "+en(u)+"brother",gu(u,false)+"સાળો")
+                    :R("Wife's "+en(u)+"sister",gu(u,true)+"સાળી");
+      if(!m)return R("Husband's "+en(u)+"sister",gu(u,true)+"નણંદ");
+      return elderThan(tid,sp,u===1)
+        ?R("Husband's elder "+en(u)+"brother",gu(u,false)+"જેઠ")
+        :R("Husband's younger "+en(u)+"brother",gu(u,false)+"દિયર");
+    };
+
+    /* whoever those brothers and sisters married */
+    const sibSpouse=(u,bid)=>{
+      if(iM)return m?R("Wife's "+en(u)+"sister's husband",gu(u,false)+"સાઢુ")
+                    :R("Wife's "+en(u)+"brother's wife",gu(u,true)+"સાળાની વહુ");
+      if(m)return R("Husband's "+en(u)+"sister's husband",gu(u,false)+"નણદોઈ");
+      return elderThan(bid,sp,u===1)
+        ?R("Husband's elder "+en(u)+"brother's wife",gu(u,true)+"જેઠાણી")
+        :R("Husband's younger "+en(u)+"brother's wife",gu(u,true)+"દેરાણી");
+    };
+
+    const r=blood(sp,tId);
+    if(r){const{u,d}=r;
+      if(u===1&&d===0)return m?R("Father-in-law","સસરા"):R("Mother-in-law","સાસુ");
+      if(u===2&&d===0)return m?R("Grandfather-in-law","દાદા સસરા"):R("Grandmother-in-law","દાદી સાસુ");
+      if(u===3&&d===0)return m?R("Great-grandfather-in-law","વડદાદા સસરા"):R("Great-grandmother-in-law","વડદાદી સાસુ");
+      if(u===d&&u>=1&&u<=3)return sibOfSpouse(u,tId);
+      /* his kin, his words: uncles, nieces, grandchildren all come from bl() */
+      return bl(u,d,r.A,r.B);
+    }
+    for(const k in M){const p=M[k];
+      if(p.id!==tId&&(p.s===tId||M[tId].s===p.id)){const r2=blood(sp,p.id);
+        if(r2){const{u,d}=r2;
+          if(u===1&&d===0)return m?R("Father-in-law","સસરા"):R("Mother-in-law","સાસુ");
+          if(u===0&&d===1)return m?R("Son-in-law","જમાઈ"):R("Daughter-in-law","વહુ");
+          /* A grandmother who married in is reached through her husband, but she
+             is every bit as much the grandmother-in-law — without these two she
+             read as plain દાદી while her husband read દાદા સસરા. */
+          if(u===2&&d===0)return m?R("Grandfather-in-law","દાદા સસરા"):R("Grandmother-in-law","દાદી સાસુ");
+          if(u===3&&d===0)return m?R("Great-grandfather-in-law","વડદાદા સસરા"):R("Great-grandmother-in-law","વડદાદી સાસુ");
+          if(u===d&&u>=1&&u<=3)return sibSpouse(u,p.id);
+          return sl(u,d,r2.A);
+        }}}
+  }
+  return R("Family","પરિવાર");
+}
+
+/* ── path between two people (for "how are we related") ── */
+function pathBetween(a,b,M){
+  if(a===b)return[a];
+  const seen={[a]:null},q=[a];
+  while(q.length){
+    const x=q.shift();
+    const nb=[];
+    if(M[x].p)nb.push(M[x].p);
+    if(M[x].s)nb.push(M[x].s);
+    for(const k in M){if(M[k].p===x)nb.push(k)}
+    for(const n of nb){
+      if(n&&M[n]&&!(n in seen)){seen[n]=x;if(n===b){const out=[];let c=b;while(c!==null&&c!==undefined){out.unshift(c);c=seen[c]}return out}q.push(n)}
+    }
+  }
+  return null;
+}
+
+const yr=d=>d?String(d).slice(0,4):"";
+const byAge=(a,b)=>(parseInt(yr(a.dob))||9999)-(parseInt(yr(b.dob))||9999);
+
 function buildTree(people){
-  const m={};people.forEach(p=>m[p.id]=p);
-  const kbp={};people.forEach(p=>{if(p.parentId){if(!kbp[p.parentId])kbp[p.parentId]=[];kbp[p.parentId].push(p);}});
-  function gk(pid,sid){const s=new Set(),o=[];[pid,sid].forEach(id=>{if(!id)return;(kbp[id]||[]).forEach(c=>{if(!s.has(c.id)){s.add(c.id);o.push(c);}});});return o.sort(byB);}
+  const M={};people.forEach(p=>M[p.id]=p);
+  const kids={};people.forEach(p=>{if(p.p){(kids[p.p]=kids[p.p]||[]).push(p)}});
+  const K=(a,b)=>{const s=new Set(),o=[];[a,b].forEach(i=>{if(!i)return;(kids[i]||[]).forEach(c=>{if(!s.has(c.id)){s.add(c.id);o.push(c)}})});return o.sort(byAge)};
   const done=new Set();
-  function build(id){if(done.has(id))return null;const p=m[id];if(!p)return null;done.add(id);const sid=p.spouseId&&m[p.spouseId]&&!done.has(p.spouseId)?p.spouseId:null;if(sid)done.add(sid);return{primary:p,spouse:sid?m[sid]:null,children:gk(id,sid).map(k=>build(k.id)).filter(Boolean)};}
-  const noP=people.filter(p=>!p.parentId).sort(byB),skip=new Set(),rIds=[];
-  noP.forEach(p=>{if(skip.has(p.id))return;if(p.spouseId&&m[p.spouseId]&&!m[p.spouseId].parentId){const pk=(kbp[p.id]||[]).length,sk=(kbp[p.spouseId]||[]).length;if(pk>=sk){rIds.push(p.id);skip.add(p.spouseId);}else{rIds.push(p.spouseId);skip.add(p.id);}}else rIds.push(p.id);});
-  return rIds.map(id=>build(id)).filter(Boolean);
+  const mk=id=>{if(done.has(id))return null;const p=M[id];if(!p)return null;done.add(id);
+    const s=p.s&&M[p.s]&&!done.has(p.s)?p.s:null;if(s)done.add(s);
+    return{a:p,b:s?M[s]:null,kids:K(id,s).map(c=>mk(c.id)).filter(Boolean)}};
+  const roots=people.filter(p=>!p.p).sort(byAge),skip=new Set(),ids=[];
+  roots.forEach(p=>{if(skip.has(p.id))return;
+    if(p.s&&M[p.s]&&!M[p.s].p){const a=(kids[p.id]||[]).length,b=(kids[p.s]||[]).length;
+      if(a>=b){ids.push(p.id);skip.add(p.s)}else{ids.push(p.s);skip.add(p.id)}}
+    else ids.push(p.id)});
+  return ids.map(mk).filter(Boolean);
 }
 
-const TX={
-  en:{title:"Desai Family Tree",everyone:"📋 Everyone",list:"🌳 Tree List",tree:"🌲 Visual Tree",search:"🔍 Search by name...",iAm:"I am...",who:"👤 Who are you?",whoHint:"Select yourself to see how everyone is related to you.",viewAs:"Viewing as",change:"Tap to change",lang:"ગુજ",members:"members",conn:"Family Connections",back:"← Back",fit:"Fit",zoom:"Pinch/scroll to zoom · Drag to move",noRes:"No one found for",born:"Born"},
-  gu:{title:"દેસાઈ કુટુંબ વૃક્ષ",everyone:"📋 બધા સભ્યો",list:"🌳 યાદી",tree:"🌲 વૃક્ષ ચિત્ર",search:"🔍 નામથી શોધો...",iAm:"હું છું...",who:"👤 તમે કોણ છો?",whoHint:"તમારું નામ પસંદ કરો — બધાના સંબંધ દેખાશે.",viewAs:"તરીકે જુઓ",change:"બદલવા દબાવો",lang:"EN",members:"સભ્યો",conn:"પારિવારિક સંબંધો",back:"← પાછા",fit:"ફિટ",zoom:"ઝૂમ: સ્ક્રોલ · ખસેડો: ખેંચો",noRes:"કોઈ મળ્યું નથી:",born:"જન્મ"},
+/* ══════════════════════════════════════════
+   PANCHANG — the tithi for a date
+   A tithi is the moon pulling 12° ahead of the sun; thirty make a lunar month.
+   Shraddh is kept on the tithi someone died, never the Gregorian date, which
+   is the whole reason this exists. Gujarat uses amanta months (new moon to new
+   moon) and Lahiri ayanamsa. Sun and moon positions come from the low-precision
+   series in Meeus — accurate to a fraction of a degree, which is ample when all
+   we need is which 12° slice we are in at sunrise.
+
+   Checked against Janmashtami, Ganesh Chaturthi, Diwali, Holi, Ram Navami and
+   the Gujarati new year across 2024–2026.
+   ══════════════════════════════════════════ */
+const RAD=Math.PI/180;
+const nrm=d=>((d%360)+360)%360;
+
+const MONTHS=[["Chaitra","ચૈત્ર"],["Vaishakh","વૈશાખ"],["Jeth","જેઠ"],["Ashadh","અષાઢ"],
+  ["Shravan","શ્રાવણ"],["Bhadarvo","ભાદરવો"],["Aso","આસો"],["Kartak","કારતક"],
+  ["Magshar","માગશર"],["Posh","પોષ"],["Maha","મહા"],["Fagan","ફાગણ"]];
+
+const julian=date=>date.getTime()/86400000+2440587.5;
+
+function sunLong(jd){
+  const T=(jd-2451545)/36525;
+  const L0=280.46646+36000.76983*T+0.0003032*T*T;
+  const M=357.52911+35999.05029*T-0.0001537*T*T;
+  const C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M*RAD)
+    +(0.019993-0.000101*T)*Math.sin(2*M*RAD)+0.000289*Math.sin(3*M*RAD);
+  return nrm(L0+C);
+}
+
+function moonLong(jd){
+  const T=(jd-2451545)/36525;
+  const L=218.3164477+481267.88123421*T-0.0015786*T*T;
+  const D=297.8501921+445267.1114034*T-0.0018819*T*T;
+  const M=357.5291092+35999.0502909*T;
+  const Mp=134.9633964+477198.8675055*T+0.0087414*T*T;
+  const F=93.272095+483202.0175233*T-0.0036539*T*T;
+  const d=D*RAD,m=M*RAD,mp=Mp*RAD,f=F*RAD;
+  const s=6.288774*Math.sin(mp)+1.274027*Math.sin(2*d-mp)+0.658314*Math.sin(2*d)
+    +0.213618*Math.sin(2*mp)-0.185116*Math.sin(m)-0.114332*Math.sin(2*f)
+    +0.058793*Math.sin(2*d-2*mp)+0.057066*Math.sin(2*d-m-mp)+0.053322*Math.sin(2*d+mp)
+    +0.045758*Math.sin(2*d-m)-0.040923*Math.sin(m-mp)-0.034720*Math.sin(d)
+    -0.030383*Math.sin(m+mp)+0.015327*Math.sin(2*d-2*f)-0.012528*Math.sin(mp+2*f)
+    +0.010980*Math.sin(mp-2*f)+0.010675*Math.sin(4*d-mp)+0.010034*Math.sin(3*mp)
+    +0.008548*Math.sin(4*d-2*mp)-0.007888*Math.sin(2*d+m-mp)-0.006766*Math.sin(2*d+m)
+    -0.005163*Math.sin(d-mp)+0.004987*Math.sin(d+m)+0.004036*Math.sin(2*d-m+mp)
+    +0.003994*Math.sin(2*d+2*mp)+0.003861*Math.sin(4*d)+0.003665*Math.sin(2*d-3*mp);
+  return nrm(L+s);
+}
+
+const ayanamsa=jd=>23.85+(jd-2451545)/365.25*(50.29/3600);
+const tithiAt=jd=>Math.floor(nrm(moonLong(jd)-sunLong(jd))/12)+1;
+
+function lastNewMoon(jd){
+  const diff=j=>nrm(moonLong(j)-sunLong(j));
+  let hi=jd,lo=jd;
+  for(let i=0;i<32;i++){const prev=lo-1;if(diff(prev)>diff(lo)){hi=lo;lo=prev;break}lo=prev}
+  for(let i=0;i<40;i++){const mid=(lo+hi)/2;if(diff(mid)>180)lo=mid;else hi=mid}
+  return hi;
+}
+
+/* Named for the solar sign the sun ENTERS during the month, not the one it sits
+   in when the month opens — hence the +1. Without it every name lands short. */
+function monthAt(jd){
+  const nm=lastNewMoon(jd);
+  return (Math.floor(nrm(sunLong(nm)-ayanamsa(nm))/30)+1)%12;
+}
+
+const SUNRISE_UTC=0.5/24; /* 06:00 IST — the tithi at sunrise names the day */
+
+function panchang(date){
+  const jd=Math.floor(julian(date)-0.5)+0.5+SUNRISE_UTC;
+  const t=tithiAt(jd),mi=monthAt(jd);
+  return{tithi:t,paksha:t<=15?"sud":"vad",num:t<=15?t:t-15,
+    monthIndex:mi,month:MONTHS[mi][0],monthGu:MONTHS[mi][1]};
+}
+
+function nextTithi(monthIndex,tithi,from=new Date()){
+  const start=new Date(from.getFullYear(),from.getMonth(),from.getDate());
+  for(let i=0;i<400;i++){
+    const d=new Date(start.getTime()+i*86400000);
+    const p=panchang(d);
+    if(p.tithi===tithi&&p.monthIndex===monthIndex)return d;
+  }
+  return null;
+}
+
+const tithiLabel=(p,lang)=>lang==="gu"
+  ?p.monthGu+" "+(p.paksha==="sud"?"સુદ":"વદ")+" "+(p.tithi===15?"પૂનમ":p.tithi===30?"અમાસ":p.num)
+  :p.month+" "+(p.paksha==="sud"?"Sud":"Vad")+" "+(p.tithi===15?"Punam":p.tithi===30?"Amas":p.num);
+
+/* A full date parses; a bare year does not. */
+const fullDate=v=>{const s=String(v||"");return /^\d{4}-\d{2}-\d{2}$/.test(s)?new Date(s+"T12:00:00"):null};
+
+/* Most dates came out of the WhatsApp group, where a wish says the day but
+   never the year. "--08-14" is the ISO way to write a day and month with the
+   year left open; it recurs like any other birthday, it just can't give an age.
+   A tithi needs a real year to compute from, so dod stays on fullDate. */
+const dayMonth=v=>{
+  const s=String(v||"");
+  let m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if(m)return{y:+m[1],mo:+m[2]-1,d:+m[3]};
+  m=/^--(\d{2})-(\d{2})$/.exec(s);
+  if(m)return{y:null,mo:+m[1]-1,d:+m[2]};
+  return null;
 };
 
-const C={bg:"#FBF7F1",w:"#FFFFFF",warm:"#F5EDE3",brd:"#E8DFD3",acc:"#8B6F4E",accL:"#A68B6B",accBg:"#F0E8DD",txt:"#3D3227",txtM:"#6B5D4F",txtL:"#9A8D7F",male:"#5B89A6",maleBg:"#EBF2F7",fem:"#B56B7A",femBg:"#F9EDF0",shd:"rgba(60,45,30,.08)",shdD:"rgba(60,45,30,.14)",line:"#B0A696",nodeBg:"#FFFDF9",spL:"#D4956A",meH:"#E6D4F0",meB:"#9B72B0"};
-const gc=g=>g==="female"?C.fem:C.male;
-const gbg=g=>g==="female"?C.femBg:C.maleBg;
+/* The next time a day-and-month comes round, today included. */
+const nextOn=(dm,today)=>{
+  let d=new Date(today.getFullYear(),dm.mo,dm.d);
+  if(d<today)d=new Date(today.getFullYear()+1,dm.mo,dm.d);
+  return d;
+};
 
-function Av({n,g,s,mini}){
-  const i=(n||"?").split(" ").filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
-  return <div style={{width:s,height:s,borderRadius:"50%",background:gbg(g),border:`${mini?2:3}px solid ${gc(g)}`,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,margin:s>100?"0 auto":0}}><span style={{fontSize:s*(mini?.3:.32),fontWeight:700,color:gc(g),opacity:.65}}>{i}</span></div>;
+/* ── what's coming up ──────────────────────
+   Birthdays run on the Gregorian calendar, remembrances on the lunar one. */
+function upcoming(people,days=120){
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const out=[];
+  const M={};people.forEach(p=>M[p.id]=p);
+  /* An anniversary belongs to two people but should be listed once. */
+  const pairDone=new Set();
+
+  people.forEach(p=>{
+    const b=dayMonth(p.dob);
+    if(b&&!p.dod){
+      const d=nextOn(b,today);
+      out.push({p,date:d,kind:"birthday",
+        days:Math.round((d-today)/864e5),
+        turning:b.y?d.getFullYear()-b.y:null});
+    }
+
+    const a=dayMonth(p.anniv);
+    if(a){
+      const sp=p.s?M[p.s]:null;
+      const key=[p.id,p.s||""].sort().join("+");
+      /* Quiet once one of them has gone — the remembrance carries that day
+         instead. Clear the survivor's anniv if the family would rather keep it. */
+      if(!pairDone.has(key)&&!p.dod&&!(sp&&sp.dod)){
+        pairDone.add(key);
+        const d=nextOn(a,today);
+        out.push({p,partner:sp,date:d,kind:"anniversary",
+          days:Math.round((d-today)/864e5),
+          turning:a.y?d.getFullYear()-a.y:null});
+      }
+    }
+    const dd=fullDate(p.dod);
+    if(dd){
+      /* The family's own reckoning wins if they recorded it; otherwise take the
+         tithi the death fell on. */
+      let mi,ti;
+      const override=String(p.tithi||"").trim();
+      const m=override.match(/^(\w+)\s+(sud|vad)\s+(\d{1,2}|punam|amas)$/i);
+      if(m){
+        mi=MONTHS.findIndex(x=>x[0].toLowerCase()===m[1].toLowerCase());
+        const n=m[3].toLowerCase();
+        const base=n==="punam"?15:n==="amas"?15:parseInt(n);
+        ti=m[2].toLowerCase()==="sud"?base:(n==="amas"?30:base+15);
+      }else{
+        const pc=panchang(dd);mi=pc.monthIndex;ti=pc.tithi;
+      }
+      if(mi>=0){
+        const d=nextTithi(mi,ti,today);
+        if(d)out.push({p,date:d,kind:"remembrance",
+          days:Math.round((d-today)/864e5),
+          tithi:tithiLabel({tithi:ti,paksha:ti<=15?"sud":"vad",num:ti<=15?ti:ti-15,
+            monthIndex:mi,month:MONTHS[mi][0],monthGu:MONTHS[mi][1]},"en"),
+          tithiGu:tithiLabel({tithi:ti,paksha:ti<=15?"sud":"vad",num:ti<=15?ti:ti-15,
+            monthIndex:mi,month:MONTHS[mi][0],monthGu:MONTHS[mi][1]},"gu"),
+          since:d.getFullYear()-dd.getFullYear()});
+      }
+    }
+  });
+
+  return out.filter(e=>e.days<=days).sort((a,b)=>a.days-b.days);
 }
 
-function PRow({p,onClick,r,me}){
-  return <button onClick={onClick} style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"12px 14px",background:me?C.meH:C.w,border:`1.5px solid ${me?C.meB:C.brd}`,borderRadius:14,cursor:"pointer",textAlign:"left",boxShadow:`0 2px 6px ${C.shd}`,marginBottom:8}}>
-    <Av n={p.name} g={p.gender} s={54}/>
-    <div style={{flex:1,minWidth:0}}>
-      <div style={{fontSize:16,fontWeight:600,color:C.txt,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.name}{me?" 👤":""}</div>
-      {r&&<div style={{fontSize:13,color:me?C.meB:C.accL,fontWeight:me?600:400,marginTop:2}}>{r}</div>}
+/* ── calendar export ───────────────────────
+   Real push notifications need a server holding subscriptions and a cron job to
+   fire them; this site is static files. An .ics handed to the phone's own
+   calendar gives the same reminder with no backend at all, and keeps working
+   whether or not anyone ever opens the app again. */
+function icsFor(entries,lang){
+  const stamp=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+  const esc=s=>String(s).replace(/([,;\\])/g,"\\$1").replace(/\n/g,"\\n");
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Desai Vahi//EN","CALSCALE:GREGORIAN"];
+  entries.forEach((e,i)=>{
+    const who=e.partner?e.p.name+" & "+e.partner.name:e.p.name;
+    const title=e.kind==="birthday"
+      ?(lang==="gu"?e.p.name+" — જન્મદિવસ":e.p.name+" — birthday")
+      :e.kind==="anniversary"
+      ?(lang==="gu"?who+" — લગ્નતિથિ":who+" — anniversary")
+      :(lang==="gu"?e.p.name+" — સ્મરણ ("+(e.tithiGu||"")+")":e.p.name+" — remembrance ("+(e.tithi||"")+")");
+    L.push("BEGIN:VEVENT");
+    L.push("UID:dv-"+e.kind+"-"+e.p.id+"-"+i+"@desai-vahi");
+    L.push("DTSTAMP:"+stamp(new Date())+"T000000Z");
+    L.push("DTSTART;VALUE=DATE:"+stamp(e.date));
+    L.push("SUMMARY:"+esc(title));
+    /* Birthdays and anniversaries repeat on the same date every year. A tithi
+       does not — its Gregorian date shifts, so each remembrance is a one-off
+       entry and the app recalculates next year's. */
+    if(e.kind==="birthday"||e.kind==="anniversary")L.push("RRULE:FREQ=YEARLY");
+    L.push("BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:"+esc(title),"END:VALARM");
+    L.push("END:VEVENT");
+  });
+  L.push("END:VCALENDAR");
+  return L.join("\r\n");
+}
+
+function download(name,text,type){
+  const blob=new Blob([text],{type:type||"text/plain;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},400);
+}
+
+/* ── geometry for the drawn tree ───────────
+   Each subtree claims the width it needs, then centres its parent over its
+   children. Couples sit side by side joined by a dashed line. */
+const NW=132,NH=96,HG=18,VG=58,CG=12;
+
+function layout(trees){
+  const pos={},lines=[],spouse=[];
+  const cw=n=>n.b?NW*2+CG:NW;
+  function span(n){
+    const sw=cw(n);
+    if(!n.kids.length)return sw;
+    let tw=0;n.kids.forEach((c,i)=>{if(i)tw+=HG;tw+=span(c)});
+    return Math.max(sw,tw);
+  }
+  function place(n,x,y){
+    const tw=span(n),sw=cw(n),cx=x+tw/2;
+    if(n.b){
+      const lx=cx-sw/2;
+      pos[n.a.id]={x:lx,y};pos[n.b.id]={x:lx+NW+CG,y};
+      spouse.push({x1:lx+NW,y1:y+NH/2,x2:lx+NW+CG,y2:y+NH/2});
+    }else pos[n.a.id]={x:cx-NW/2,y};
+    if(!n.kids.length)return;
+    let ctw=0;n.kids.forEach((c,i)=>{if(i)ctw+=HG;ctw+=span(c)});
+    const cy=y+NH+VG,jy=y+NH+VG*0.45;
+    let kx=x+(tw-ctw)/2;
+    lines.push({x1:cx,y1:y+NH,x2:cx,y2:jy});
+    const mid=[];let tx=kx;
+    n.kids.forEach(c=>{const w=span(c);mid.push(tx+w/2);tx+=w+HG});
+    if(mid.length)lines.push({x1:Math.min(mid[0],cx),y1:jy,x2:Math.max(mid[mid.length-1],cx),y2:jy});
+    n.kids.forEach((c,i)=>{
+      const w=span(c);
+      lines.push({x1:mid[i],y1:jy,x2:mid[i],y2:cy});
+      place(c,kx,cy);kx+=w+HG;
+    });
+  }
+  let sx=40;
+  trees.forEach(t=>{const w=span(t);place(t,sx,40);sx+=w+HG*4});
+  const xs=Object.values(pos);
+  const bounds=xs.length?{
+    x0:Math.min(...xs.map(p=>p.x))-40,x1:Math.max(...xs.map(p=>p.x+NW))+40,
+    y0:Math.min(...xs.map(p=>p.y))-40,y1:Math.max(...xs.map(p=>p.y+NH))+40,
+  }:{x0:0,x1:100,y0:0,y1:100};
+  return{pos,lines,spouse,bounds};
+}
+
+/* ── UI text ── */
+const TX={
+ en:{brand:"Desai Vahi",tag:"The family register",people:"people",gens:"generations",
+  findYou:"Find your name",findHint:"Pick yourself once. Every name then shows how they're related to you.",
+  searchName:"Search your name",searchAll:"Search name or pet name",
+  youAre:"You are",change:"Change",
+  navPeople:"People",navTree:"Tree",navDates:"Dates",navMore:"More",
+  chart:"Chart",listView:"List",
+  noRes:"No match for",
+  parents:"Parents",spouse:"Spouse",children:"Children",siblings:"Siblings",
+  born:"Born",died:"Died",married:"Married",lives:"Lives in",address:"Address",from:"From",call:"Call",mail:"Email",
+  howRelated:"How you're related",
+  fit:"Fit",zoomHint:"Drag to move · pinch to zoom",
+  soon:"Coming up",birthday:"birthday",remembrance:"Remembrance",anniversary:"Anniversary",
+  turning:"turns",yearsSince:"years",
+  noDates:"No dates recorded yet.",
+  noDatesHint:"Fill in dob, anniv and dod in the register and birthdays, anniversaries and remembrance days appear here.",
+  addCal:"Add all to calendar",
+  today:"today",tomorrow:"tomorrow",inDays:"in %d days",
+  back:"Back",gen:"Generation",of:"of",lang:"ગુજરાતી",
+  stories:"Stories",recipes:"Recipes",toldBy:"told by",
+  roots:"Where we're from",rootsHint:"The villages this family came from, and where it lives now.",
+  noVillage:"No native village recorded yet",
+  connect:"How are two people related?",
+  connectHint:"Pick any two people. Useful when the argument starts at a wedding.",
+  personA:"First person",personB:"Second person",
+  pickOne:"Choose…",swap:"Swap",
+  isThe:"is the",ofB:"of",
+  timeline:"Timeline",timelineHint:"Births and deaths across five generations.",
+  quiz:"Family quiz",quizHint:"Ten questions. How well do you know them?",
+  start:"Start",next:"Next",again:"Play again",score:"You got %a out of %b",
+  correct:"Correct",wrong:"Not quite",
+  poster:"Printable tree",posterHint:"Opens the whole tree laid out for printing. Use your browser's Print, then Save as PDF.",
+  print:"Print this",
+  more:"More",whoAmI:"Change who you are",
+  language:"Language",
+  aboutTitle:"About this register",
+  nothingYet:"Nothing recorded yet",
+  shraddhOf:"Remembrance of",
+  lock:"Lock",lockFull:"Lock the register",
+  lockHint:"Closes it and asks for the password next time.",
+  lockAsk:"Lock the register?",
+  lockAskHint:"You'll need the family password to open it again.",
+  lockYes:"Yes, lock it",cancel:"Cancel",
+  lockedNote:"Locked. You can close the app now."},
+ gu:{brand:"દેસાઈ વહી",tag:"કુટુંબની નોંધપોથી",people:"સભ્યો",gens:"પેઢી",
+  findYou:"તમારું નામ શોધો",findHint:"એક વાર તમારું નામ પસંદ કરો. પછી બધાના સંબંધ તમારા પ્રમાણે દેખાશે.",
+  searchName:"તમારું નામ શોધો",searchAll:"નામ કે હુલામણું નામ શોધો",
+  youAre:"તમે છો",change:"બદલો",
+  navPeople:"બધા",navTree:"વૃક્ષ",navDates:"તારીખો",navMore:"વધુ",
+  chart:"ચિત્ર",listView:"યાદી",
+  noRes:"મળ્યું નથી:",
+  parents:"માતા-પિતા",spouse:"પતિ/પત્ની",children:"સંતાનો",siblings:"ભાઈ-બહેન",
+  born:"જન્મ",died:"મૃત્યુ",married:"લગ્ન",lives:"રહે છે",address:"સરનામું",from:"મૂળ ગામ",call:"ફોન",mail:"ઈમેલ",
+  howRelated:"સંબંધ કેવી રીતે",
+  fit:"પૂરું",zoomHint:"ખસેડવા ખેંચો · ઝૂમ માટે બે આંગળી",
+  soon:"આવનારા દિવસો",birthday:"જન્મદિવસ",remembrance:"સ્મરણ",anniversary:"લગ્નતિથિ",
+  turning:"થશે",yearsSince:"વર્ષ",
+  noDates:"હજુ કોઈ તારીખ નોંધાઈ નથી.",
+  noDatesHint:"નોંધપોથીમાં જન્મ, લગ્ન અને મૃત્યુ તારીખ ભરો, પછી અહીં દેખાશે.",
+  addCal:"કૅલેન્ડરમાં ઉમેરો",
+  today:"આજે",tomorrow:"કાલે",inDays:"%d દિવસમાં",
+  back:"પાછા",gen:"પેઢી",of:"માંથી",lang:"English",
+  stories:"વાતો",recipes:"વાનગીઓ",toldBy:"કહેનાર",
+  roots:"આપણું મૂળ",rootsHint:"આ પરિવાર જ્યાંથી આવ્યો, અને આજે જ્યાં રહે છે.",
+  noVillage:"મૂળ ગામ નોંધાયું નથી",
+  connect:"બે જણ વચ્ચે શું સંબંધ?",
+  connectHint:"કોઈ પણ બે નામ પસંદ કરો.",
+  personA:"પહેલી વ્યક્તિ",personB:"બીજી વ્યક્તિ",
+  pickOne:"પસંદ કરો…",swap:"અદલાબદલી",
+  isThe:"છે",ofB:"ના",
+  timeline:"સમયરેખા",timelineHint:"પાંચ પેઢીના જન્મ અને મૃત્યુ.",
+  quiz:"કુટુંબ ક્વિઝ",quizHint:"દસ સવાલ. તમે કેટલા ઓળખો છો?",
+  start:"શરૂ કરો",next:"આગળ",again:"ફરી રમો",score:"%b માંથી %a સાચા",
+  correct:"સાચું",wrong:"ખોટું",
+  poster:"છાપવા માટેનું વૃક્ષ",posterHint:"આખું વૃક્ષ છાપવા માટે ખૂલશે. બ્રાઉઝરના Print માંથી PDF સાચવો.",
+  print:"છાપો",
+  more:"વધુ",whoAmI:"તમે કોણ છો તે બદલો",
+  language:"ભાષા",
+  aboutTitle:"આ નોંધપોથી વિશે",
+  nothingYet:"હજુ કંઈ નોંધાયું નથી",
+  shraddhOf:"સ્મરણ",
+  lock:"તાળું",lockFull:"નોંધપોથી બંધ કરો",
+  lockHint:"બંધ થશે અને ફરી ખોલવા પાસવર્ડ પૂછશે.",
+  lockAsk:"નોંધપોથી બંધ કરવી છે?",
+  lockAskHint:"ફરી ખોલવા પરિવારનો પાસવર્ડ જોઈશે.",
+  lockYes:"હા, બંધ કરો",cancel:"રહેવા દો",
+  lockedNote:"બંધ થઈ ગઈ. હવે તમે એપ બંધ કરી શકો છો."}
+};
+
+const initials=n=>(n||"?").trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+const tint=g=>g==="female"?"var(--madder)":"var(--indigo)";
+
+/* Search matches the pet name as well as the formal one. Nobody searches the
+   full formal name — they type the pet name. Gujarati matches as typed.
+   (No real name goes in this file, comments included — the page is meant to
+   read as nothing but an encrypted blob.) */
+const matches=(p,q)=>{
+  const s=q.toLowerCase().trim();
+  return p.name.toLowerCase().includes(s)||(p.nickname||"").toLowerCase().includes(s);
+};
+
+const L=(r,lang)=>r?(lang==="gu"?r.gu:r.en):"";
+
+/* ── portrait ── */
+function Face({p,size,ring}){
+  const s=size||48;
+  return <div style={{width:s,height:s,flexShrink:0,position:"relative"}}>
+    <div style={{width:"100%",height:"100%",borderRadius:s>90?"14px":"50%",overflow:"hidden",
+      background:p.g==="female"?"#F0E2E3":"#E1E6EF",
+      border:`${s>90?2:1.5}px solid ${ring||tint(p.g)}`,
+      display:"flex",alignItems:"center",justifyContent:"center",
+      filter:p.dod?"grayscale(.55)":"none"}}>
+      {p.photo
+        ? <img src={p.photo} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}} onError={e=>{e.target.style.display="none"}}/>
+        : <span className="serif" style={{fontSize:s*.36,fontWeight:600,color:tint(p.g),opacity:.75}}>{initials(p.name)}</span>}
     </div>
-    <span style={{fontSize:20,color:C.txtL}}>›</span>
-  </button>;
-}
-
-function RRow({p,onClick,r}){
-  return <button onClick={onClick} style={{display:"flex",alignItems:"center",gap:10,width:"100%",padding:"12px 16px",background:C.w,border:"none",borderBottom:`1px solid ${C.brd}`,cursor:"pointer"}}>
-    <Av n={p.name} g={p.gender} s={42}/>
-    <div style={{flex:1,textAlign:"left"}}><div style={{fontSize:16,fontWeight:600,color:C.txt}}>{p.name}</div>{r&&<div style={{fontSize:13,color:C.accL}}>{r}</div>}</div>
-    <span style={{fontSize:18,color:C.txtL}}>›</span>
-  </button>;
-}
-
-function TN({node,openP,d,rel,meId}){
-  const r1=rel(node.primary.id),r2=node.spouse?rel(node.spouse.id):"";
-  const me=node.primary.id===meId||node.spouse?.id===meId;
-  return <div style={{marginLeft:d>0?18:0,borderLeft:d>0?`2.5px solid ${C.brd}`:"none",paddingLeft:d>0?12:0,marginTop:d>0?3:6}}>
-    <button onClick={()=>openP(node.primary.id)} style={{display:"flex",alignItems:"center",gap:10,width:"100%",padding:"10px 12px",margin:"2px 0",background:me?C.meH:C.w,border:`1.5px solid ${me?C.meB:C.brd}`,borderRadius:12,cursor:"pointer"}}>
-      <Av n={node.primary.name} g={node.primary.gender} s={38}/>
-      <div style={{flex:1,textAlign:"left"}}>
-        {node.spouse?<>
-          <div style={{fontSize:14,fontWeight:600,lineHeight:1.4}}>{node.primary.name} {r1&&<span style={{fontSize:11,fontWeight:500,color:me?C.meB:C.accL}}>({r1})</span>}</div>
-          <div style={{fontSize:14,fontWeight:600,lineHeight:1.4}}>& {node.spouse.name} {r2&&<span style={{fontSize:11,fontWeight:500,color:me?C.meB:C.accL}}>({r2})</span>}{me?" 👤":""}</div>
-        </>:<>
-          <div style={{fontSize:15,fontWeight:600}}>{node.primary.name}{me?" 👤":""}</div>
-          {r1&&<div style={{fontSize:12,color:me?C.meB:C.txtL}}>{r1}</div>}
-        </>}
-      </div>
-      <span style={{color:C.txtL,fontSize:16}}>›</span>
-    </button>
-    {node.children.map((c,i)=><TN key={i} node={c} openP={openP} d={d+1} rel={rel} meId={meId}/>)}
+    {p.dod&&<span title="remembered" style={{position:"absolute",bottom:-1,right:-1,background:"var(--paper)",borderRadius:"50%",
+      width:s*.3,height:s*.3,minWidth:14,minHeight:14,display:"flex",alignItems:"center",justifyContent:"center",
+      fontSize:Math.max(8,s*.17),lineHeight:1,border:"1px solid var(--rule)"}}>✦</span>}
   </div>;
 }
 
-function App(){
-  const [lang,setLang]=useState(()=>{try{return localStorage.getItem("ft-lang")||"en"}catch{return"en"}});
-  const [meId,setMeId]=useState(()=>{try{return localStorage.getItem("ft-me")||""}catch{return""}});
-  const [view,setView]=useState("home");
-  const [mode,setMode]=useState("grid");
-  const [selId,setSelId]=useState(null);
-  const [search,setSearch]=useState("");
-  const [mePicker,setMePicker]=useState(false);
-  const [meSearch,setMeSearch]=useState("");
-  const [zoom,setZoom]=useState(.5);
+/* ── a person in a list ── */
+function Row({p,r,lang,me,onOpen}){
+  return <button onClick={onOpen} className="rise press tap" style={{display:"flex",alignItems:"center",gap:14,width:"100%",
+    padding:"14px 12px",textAlign:"left",borderRadius:12,marginBottom:6,
+    background:me?"rgba(200,137,42,.14)":"var(--card)",
+    border:`1px solid ${me?"var(--marigold)":"var(--rule)"}`,
+    boxShadow:"var(--shadow)"}}>
+    <Face p={p} size={52} ring={me?"var(--marigold)":null}/>
+    <span style={{flex:1,minWidth:0}}>
+      <span className="name" style={{display:"block",fontSize:18,fontWeight:600,letterSpacing:"-.01em",
+        overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{p.name}
+        {p.nickname&&<span style={{fontWeight:500,color:"var(--ink-3)",fontSize:15}}> “{p.nickname}”</span>}</span>
+      {r&&<span className={lang==="gu"?"gu":""} style={{display:"block",fontSize:15.5,marginTop:2,
+        color:me?"#8A6520":"var(--ink-2)",fontWeight:me?700:500}}>
+        {me?"—":L(r,lang)}</span>}
+    </span>
+    {p.city&&<span style={{fontSize:13,color:"var(--ink-3)",whiteSpace:"nowrap",maxWidth:90,
+      overflow:"hidden",textOverflow:"ellipsis"}}>{p.city}</span>}
+    <span aria-hidden="true" style={{color:"var(--ink-3)",fontSize:22,lineHeight:1,flexShrink:0}}>›</span>
+  </button>;
+}
+
+/* ── nested tree row ── */
+function Branch({n,depth,rel,lang,meId,onOpen}){
+  const ra=rel(n.a.id), rb=n.b?rel(n.b.id):null;
+  const mine=n.a.id===meId||n.b?.id===meId;
+  return <div style={{marginLeft:depth?20:0,paddingLeft:depth?16:0,
+    borderLeft:depth?"1px solid var(--rule)":"none",position:"relative"}}>
+    {depth>0&&<span style={{position:"absolute",left:0,top:28,width:12,height:1,background:"var(--rule)"}}/>}
+    <button onClick={()=>onOpen(n.a.id)} className="press tap" style={{display:"flex",gap:12,alignItems:"center",width:"100%",
+      padding:"12px",margin:"6px 0",textAlign:"left",borderRadius:12,
+      background:mine?"rgba(200,137,42,.14)":"var(--card)",
+      border:`1px solid ${mine?"var(--marigold)":"var(--rule)"}`,boxShadow:"var(--shadow)"}}>
+      <Face p={n.a} size={42}/>
+      <span style={{flex:1,minWidth:0}}>
+        <span className="name" style={{display:"block",fontSize:16.5,fontWeight:600,lineHeight:1.35}}>
+          {n.a.name}{ra&&!ra.self&&<span className={lang==="gu"?"gu":""} style={{fontWeight:500,color:"var(--ink-2)",fontSize:14.5}}> · {L(ra,lang)}</span>}
+        </span>
+        {n.b&&<span className="name" style={{display:"block",fontSize:16.5,fontWeight:600,lineHeight:1.35,marginTop:2}}>
+          <span style={{color:"var(--madder)",fontWeight:400}}>&amp; </span>{n.b.name}
+          {rb&&!rb.self&&<span className={lang==="gu"?"gu":""} style={{fontWeight:500,color:"var(--ink-2)",fontSize:14.5}}> · {L(rb,lang)}</span>}
+        </span>}
+      </span>
+      <span aria-hidden="true" style={{color:"var(--ink-3)",fontSize:20,flexShrink:0}}>›</span>
+    </button>
+    {n.kids.map((k,i)=><Branch key={i} n={k} depth={depth+1} rel={rel} lang={lang} meId={meId} onOpen={onOpen}/>)}
+  </div>;
+}
+
+function Fact({k,v,href,lang}){
+  return <div style={{display:"flex",gap:12,padding:"6px 0",alignItems:"baseline"}}>
+    <span className={lang==="gu"?"gu":""} style={{fontSize:13,color:"var(--ink-3)",width:78,flexShrink:0,fontWeight:600}}>{k}</span>
+    {href?<a href={href} style={{fontSize:16,color:"var(--madder)",fontWeight:600,textDecoration:"none",wordBreak:"break-all"}}>{v}</a>
+      :<span style={{fontSize:16,flex:1,minWidth:0,overflowWrap:"anywhere"}}>{v}</span>}
+  </div>;
+}
+
+/* ── page scaffolding used by every secondary screen ── */
+function Screen({title,hint,lang,onBack,t,children}){
+  return <div className="above-nav" style={{minHeight:"100vh"}}>
+    <div className="topbar safe-x no-print">
+      <div style={{maxWidth:760,margin:"0 auto",padding:"8px 14px"}}>
+        <button onClick={onBack} className={"press "+(lang==="gu"?"gu":"")}
+          style={{display:"inline-flex",alignItems:"center",gap:6,minHeight:48,
+            padding:"11px 20px 11px 14px",borderRadius:999,
+            background:"rgba(237,231,216,.13)",border:"1px solid rgba(237,231,216,.3)",
+            color:"var(--paper)",fontSize:17,fontWeight:600}}>
+          <span aria-hidden="true" style={{fontSize:24,lineHeight:1,marginTop:-2}}>‹</span>{t.back}</button>
+      </div>
+    </div>
+    <div className="safe-x" style={{background:"var(--ink)",color:"var(--paper)"}}>
+      <div style={{maxWidth:760,margin:"0 auto",padding:"8px 20px 24px"}}>
+        <h1 className={"serif "+(lang==="gu"?"gu":"")} style={{fontSize:27,fontWeight:600,letterSpacing:"-.02em",lineHeight:1.15}}>{title}</h1>
+        {hint&&<p className={lang==="gu"?"gu":""} style={{fontSize:15,opacity:.68,marginTop:7,lineHeight:1.5,maxWidth:"46ch"}}>{hint}</p>}
+      </div>
+    </div>
+    <div className="safe-x">
+      <div style={{maxWidth:760,margin:"0 auto",padding:"18px 20px"}}>{children}</div>
+    </div>
+  </div>;
+}
+
+/* ── confirm sheet ────────────────────────
+   Locking throws away the session, so it asks first. Browser confirm() would
+   do the job but only speaks the phone's language, and half this family reads
+   Gujarati. */
+function Confirm({t,lang,title,hint,yes,onYes,onNo}){
+  return <div onClick={onNo} style={{position:"fixed",inset:0,zIndex:200,
+    background:"rgba(22,35,60,.55)",display:"flex",alignItems:"flex-end",justifyContent:"center"}}>
+    <div onClick={e=>e.stopPropagation()} className="rise"
+      style={{background:"var(--paper-2)",width:"100%",maxWidth:460,
+        borderRadius:"18px 18px 0 0",padding:"24px 22px",
+        paddingBottom:"calc(var(--safe-b) + 24px)",boxShadow:"var(--shadow-lg)"}}>
+      <h2 className={"serif "+(lang==="gu"?"gu":"")} style={{fontSize:22,fontWeight:600}}>{title}</h2>
+      {hint&&<p className={lang==="gu"?"gu":""} style={{fontSize:15.5,color:"var(--ink-3)",marginTop:8,lineHeight:1.5}}>{hint}</p>}
+      <button onClick={onYes} className={"press "+(lang==="gu"?"gu":"")}
+        style={{width:"100%",marginTop:20,padding:"15px",minHeight:54,borderRadius:12,
+          background:"var(--madder)",color:"var(--paper)",fontSize:17,fontWeight:700}}>{yes}</button>
+      <button onClick={onNo} className={"press "+(lang==="gu"?"gu":"")}
+        style={{width:"100%",marginTop:9,padding:"15px",minHeight:54,borderRadius:12,
+          background:"transparent",border:"1px solid var(--rule)",fontSize:17,fontWeight:600}}>{t.cancel}</button>
+    </div>
+  </div>;
+}
+
+function Empty({children,lang}){
+  return <div className={lang==="gu"?"gu":""} style={{textAlign:"center",padding:"46px 20px",
+    color:"var(--ink-3)",fontSize:15.5,lineHeight:1.6}}>{children}</div>;
+}
+
+/* ══════════════ THE DRAWN TREE ══════════════
+   Pan with a drag, zoom with a pinch or the wheel. Nodes are HTML over an SVG
+   of the connecting lines; both share one transform so they never drift. */
+function TreeChart({trees,pm,rel,lang,meId,onOpen,t}){
+  const TL=useMemo(()=>layout(trees),[trees]);
+  const box=useRef(null),pinch=useRef(null),touch=useRef(null);
+  const [z,setZ]=useState(0.5);
   const [pan,setPan]=useState({x:20,y:20});
   const [drag,setDrag]=useState(false);
-  const [ds,setDs]=useState({x:0,y:0});
-  const cr=useRef(null),tr=useRef(null),pr=useRef(null);
-  const t=TX[lang];
+  const ds=useRef({x:0,y:0});
 
-  useEffect(()=>{try{localStorage.setItem("ft-lang",lang)}catch{}},[lang]);
-  useEffect(()=>{if(meId)try{localStorage.setItem("ft-me",meId)}catch{}},[meId]);
-  useEffect(()=>{if(!meId)setMePicker(true)},[]);
+  const fit=useCallback(()=>{
+    const el=box.current;if(!el)return;
+    const b=TL.bounds,w=b.x1-b.x0,h=b.y1-b.y0;
+    const k=Math.min(el.clientWidth/w,el.clientHeight/h,1.1);
+    setZ(k);setPan({x:(el.clientWidth-w*k)/2-b.x0*k,y:(el.clientHeight-h*k)/2-b.y0*k});
+  },[TL]);
 
-  const pm=useMemo(()=>{const m={};DATA.forEach(p=>m[p.id]=p);return m},[]);
-  const trees=useMemo(()=>buildTree(DATA),[]);
-  const relRaw=useCallback(id=>meId&&pm[meId]?calcRelation(meId,id,pm):"",[meId,pm]);
-  const rel=useCallback(id=>{const r=relRaw(id);if(!r)return"";const p=r.split(" / ");return lang==="gu"?(p[1]||p[0]):p[0]},[relRaw,lang]);
-  const ck=useCallback(id=>{const p=pm[id];if(!p)return[];const ids=new Set([id]);if(p.spouseId&&pm[p.spouseId])ids.add(p.spouseId);const s=new Set();return DATA.filter(c=>c.parentId&&ids.has(c.parentId)&&!s.has(c.id)&&(s.add(c.id),true)).sort(byB)},[pm]);
-  const sel=selId?pm[selId]:null;
-  const openP=id=>{setSelId(id);setView("person")};
+  useEffect(()=>{const id=setTimeout(fit,60);return()=>clearTimeout(id)},[fit]);
 
-  const filtered=useMemo(()=>{if(!search.trim())return DATA;const s=search.toLowerCase();return DATA.filter(p=>p.name.toLowerCase().includes(s))},[search]);
-  const sorted=useMemo(()=>{const d={};const gd=(id,v=new Set())=>{if(d[id]!==undefined)return d[id];if(v.has(id))return 0;v.add(id);const p=pm[id];if(!p?.parentId||!pm[p.parentId]){d[id]=0;return 0}d[id]=gd(p.parentId,v)+1;return d[id]};DATA.forEach(p=>gd(p.id));return[...filtered].sort((a,b)=>(d[a.id]||0)-(d[b.id]||0)||a.name.localeCompare(b.name))},[filtered,pm]);
-  const meCands=useMemo(()=>{if(!meSearch.trim())return[...DATA].sort((a,b)=>a.name.localeCompare(b.name));const s=meSearch.toLowerCase();return DATA.filter(p=>p.name.toLowerCase().includes(s)).sort((a,b)=>a.name.localeCompare(b.name))},[meSearch]);
+  const down=e=>{if(e.target.closest(".vn"))return;setDrag(true);ds.current={x:e.clientX-pan.x,y:e.clientY-pan.y}};
+  const move=e=>{if(drag)setPan({x:e.clientX-ds.current.x,y:e.clientY-ds.current.y})};
+  const up=()=>setDrag(false);
+  const wheel=e=>{e.preventDefault();setZ(v=>Math.max(.06,Math.min(3,v-e.deltaY*.0012)))};
+  const tStart=e=>{
+    if(e.target.closest(".vn"))return;
+    if(e.touches.length===2){
+      const dx=e.touches[0].clientX-e.touches[1].clientX,dy=e.touches[0].clientY-e.touches[1].clientY;
+      pinch.current={d:Math.hypot(dx,dy),z};
+    }else if(e.touches.length===1)touch.current={x:e.touches[0].clientX-pan.x,y:e.touches[0].clientY-pan.y};
+  };
+  const tMove=e=>{
+    if(e.touches.length===2&&pinch.current){
+      const dx=e.touches[0].clientX-e.touches[1].clientX,dy=e.touches[0].clientY-e.touches[1].clientY;
+      setZ(Math.max(.06,Math.min(3,pinch.current.z*(Math.hypot(dx,dy)/pinch.current.d))));
+    }else if(e.touches.length===1&&touch.current)
+      setPan({x:e.touches[0].clientX-touch.current.x,y:e.touches[0].clientY-touch.current.y});
+  };
+  const tEnd=()=>{pinch.current=null;touch.current=null};
 
-  const NW=110,NH=80,HG=16,VG=48,CG=10;
-  const L=useMemo(()=>{const pos={},lines=[],sL=[];const cw=n=>n.spouse?NW*2+CG:NW;
-    function ms(n){const sw=cw(n);if(!n.children.length)return sw;let tw=0;n.children.forEach((c,i)=>{if(i)tw+=HG;tw+=ms(c)});return Math.max(sw,tw)}
-    function ly(n,x,y){const tw=ms(n),sw=cw(n),cx=x+tw/2;
-      if(n.spouse){const lx=cx-sw/2;pos[n.primary.id]={x:lx,y};pos[n.spouse.id]={x:lx+NW+CG,y};sL.push({x1:lx+NW,y1:y+NH/2,x2:lx+NW+CG,y2:y+NH/2})}
-      else pos[n.primary.id]={x:cx-NW/2,y};
-      if(!n.children.length)return;
-      let ctw=0;n.children.forEach((c,i)=>{if(i)ctw+=HG;ctw+=ms(c)});
-      const cy=y+NH+VG,jy=y+NH+VG*.4;let kx=x+(tw-ctw)/2;
-      lines.push({x1:cx,y1:y+NH,x2:cx,y2:jy});
-      const cen=[];let tx=kx;n.children.forEach(c=>{const w=ms(c);cen.push(tx+w/2);tx+=w+HG});
-      if(cen.length)lines.push({x1:Math.min(cen[0],cx),y1:jy,x2:Math.max(cen[cen.length-1],cx),y2:jy});
-      n.children.forEach((c,i)=>{const w=ms(c);lines.push({x1:cen[i],y1:jy,x2:cen[i],y2:cy});ly(c,kx,cy);kx+=w+HG})}
-    let sx=30;trees.forEach(tn=>{const w=ms(tn);ly(tn,sx,30);sx+=w+HG*4});
-    return{pos,lines,sL}},[trees]);
+  const btn={width:46,height:46,borderRadius:999,border:"1px solid var(--rule)",
+    background:"var(--card)",color:"var(--ink)",fontSize:21,fontWeight:700,
+    display:"flex",alignItems:"center",justifyContent:"center",boxShadow:"var(--shadow)"};
 
-  const fitV=useCallback(()=>{const el=cr.current;if(!el)return;const e=Object.values(L.pos);if(!e.length)return;const P=40;const x0=Math.min(...e.map(p=>p.x))-P,x1=Math.max(...e.map(p=>p.x+NW))+P,y0=Math.min(...e.map(p=>p.y))-P,y1=Math.max(...e.map(p=>p.y+NH))+P;const tw=x1-x0,th=y1-y0,ew=el.clientWidth,eh=el.clientHeight,z=Math.min(ew/tw,eh/th,1.2);setZoom(z);setPan({x:(ew-tw*z)/2-x0*z,y:(eh-th*z)/2-y0*z})},[L]);
+  return <div style={{position:"absolute",inset:0,overflow:"hidden"}}>
+    <div ref={box}
+      onMouseDown={down} onMouseMove={move} onMouseUp={up} onMouseLeave={up}
+      onWheel={wheel} onTouchStart={tStart} onTouchMove={tMove} onTouchEnd={tEnd}
+      style={{width:"100%",height:"100%",cursor:drag?"grabbing":"grab",touchAction:"none"}}>
 
-  const onMD=e=>{if(e.target.closest(".vn"))return;setDrag(true);setDs({x:e.clientX-pan.x,y:e.clientY-pan.y})};
-  const onMM=e=>{if(drag)setPan({x:e.clientX-ds.x,y:e.clientY-ds.y})};
-  const onMU=()=>setDrag(false);
-  const onWh=e=>{e.preventDefault();setZoom(z=>Math.max(.05,Math.min(3,z-e.deltaY*.001)))};
-  const onTS=e=>{if(e.target.closest(".vn"))return;if(e.touches.length===2){const dx=e.touches[0].clientX-e.touches[1].clientX,dy=e.touches[0].clientY-e.touches[1].clientY;pr.current={d:Math.hypot(dx,dy),z:zoom}}else if(e.touches.length===1)tr.current={x:e.touches[0].clientX-pan.x,y:e.touches[0].clientY-pan.y}};
-  const onTM=e=>{if(e.touches.length===2&&pr.current){const dx=e.touches[0].clientX-e.touches[1].clientX,dy=e.touches[0].clientY-e.touches[1].clientY;setZoom(Math.max(.05,Math.min(3,pr.current.z*(Math.hypot(dx,dy)/pr.current.d))))}else if(e.touches.length===1&&tr.current)setPan({x:e.touches[0].clientX-tr.current.x,y:e.touches[0].clientY-tr.current.y})};
-  const onTE=()=>{tr.current=null;pr.current=null};
+      <svg style={{position:"absolute",inset:0,width:"100%",height:"100%",pointerEvents:"none"}}>
+        <g transform={`translate(${pan.x},${pan.y}) scale(${z})`}>
+          {TL.lines.map((l,i)=><line key={i} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2}
+            stroke="#B0A696" strokeWidth={2} strokeLinecap="round"/>)}
+          {TL.spouse.map((l,i)=><line key={"s"+i} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2}
+            stroke="var(--madder)" strokeWidth={2.5} strokeDasharray="5,4"/>)}
+        </g>
+      </svg>
 
-  const isMe=id=>id===meId;
-
-  return <div className={lang==="gu"?"gu":""} style={{minHeight:"100vh",background:C.bg}}>
-    <header style={{background:C.w,borderBottom:`2px solid ${C.brd}`,padding:"10px 12px",display:"flex",alignItems:"center",gap:8,position:"sticky",top:0,zIndex:100,boxShadow:`0 2px 8px ${C.shd}`,flexWrap:"wrap"}}>
-      {view!=="home"&&<button onClick={()=>{setView("home");setSearch("")}} style={{background:C.warm,border:`1.5px solid ${C.brd}`,borderRadius:10,padding:"8px 12px",fontSize:14,fontWeight:600,color:C.acc}}>{t.back}</button>}
-      <div style={{flex:1,minWidth:90}}>
-        <h1 style={{fontFamily:"'Merriweather',Georgia,serif",fontSize:18,fontWeight:700,margin:0,color:C.acc}}>🌳 {t.title}</h1>
-        <p style={{margin:0,fontSize:11,color:C.txtL}}>{DATA.length} {t.members}</p>
+      <div style={{transform:`translate(${pan.x}px,${pan.y}px) scale(${z})`,
+        transformOrigin:"0 0",position:"absolute",top:0,left:0}}>
+        {Object.entries(TL.pos).map(([id,p])=>{
+          const person=pm[id];if(!person)return null;
+          const me=id===meId,r=rel(id);
+          return <div key={id} className="vn" onClick={e=>{e.stopPropagation();onOpen(id)}}
+            style={{position:"absolute",left:p.x,top:p.y,width:NW,height:NH,
+              background:me?"rgba(200,137,42,.2)":"var(--card)",
+              border:`1.5px solid ${me?"var(--marigold)":"var(--rule)"}`,
+              borderTop:`4px solid ${tint(person.g)}`,
+              borderRadius:12,cursor:"pointer",display:"flex",flexDirection:"column",
+              alignItems:"center",justifyContent:"center",padding:6,
+              boxShadow:me?"0 0 0 3px rgba(200,137,42,.25)":"var(--shadow)",
+              filter:person.dod?"grayscale(.35)":"none"}}>
+            <Face p={person} size={34}/>
+            <div style={{fontSize:11.5,fontWeight:700,marginTop:5,textAlign:"center",lineHeight:1.15,
+              overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",width:"100%"}}>
+              {person.name.split(" ")[0]}</div>
+            {r&&!r.self&&<div className={lang==="gu"?"gu":""} style={{fontSize:9.5,color:"var(--ink-3)",
+              marginTop:1,textAlign:"center",overflow:"hidden",textOverflow:"ellipsis",
+              whiteSpace:"nowrap",width:"100%"}}>{L(r,lang)}</div>}
+          </div>;
+        })}
       </div>
-      <button onClick={()=>{setMePicker(true);setMeSearch("")}} style={{padding:"6px 10px",borderRadius:8,border:`2px solid ${C.meB}`,background:C.meH,color:C.meB,fontSize:11,fontWeight:700,maxWidth:100,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>👤 {pm[meId]?.name?.split(" ")[0]||t.iAm}</button>
-      <button onClick={()=>setLang(l=>l==="en"?"gu":"en")} style={{padding:"6px 10px",borderRadius:8,border:`2px solid ${C.acc}`,background:C.accBg,color:C.acc,fontSize:12,fontWeight:700}}>{t.lang}</button>
-    </header>
-
-    {mePicker&&<div style={{position:"fixed",inset:0,background:"rgba(0,0,0,.5)",zIndex:200,display:"flex",alignItems:"center",justifyContent:"center",padding:16}} onClick={()=>meId&&setMePicker(false)}>
-      <div onClick={e=>e.stopPropagation()} style={{background:C.w,borderRadius:16,padding:18,width:"100%",maxWidth:400,maxHeight:"85vh",display:"flex",flexDirection:"column"}}>
-        <h2 style={{fontFamily:"'Merriweather',serif",fontSize:19,fontWeight:700,color:C.acc,margin:"0 0 4px"}}>{t.who}</h2>
-        <p style={{fontSize:13,color:C.txtM,margin:"0 0 10px"}}>{t.whoHint}</p>
-        <input value={meSearch} onChange={e=>setMeSearch(e.target.value)} placeholder={t.search} style={{width:"100%",padding:"11px 14px",fontSize:15,borderRadius:12,border:`2px solid ${C.brd}`,outline:"none",marginBottom:10,boxSizing:"border-box"}}/>
-        <div style={{flex:1,overflowY:"auto"}}>
-          {meCands.map(p=><button key={p.id} onClick={()=>{setMeId(p.id);setMePicker(false)}} style={{display:"flex",alignItems:"center",gap:10,width:"100%",padding:"9px 11px",borderRadius:10,border:`2px solid ${isMe(p.id)?C.meB:C.brd}`,background:isMe(p.id)?C.meH:C.w,cursor:"pointer",textAlign:"left",marginBottom:5}}><Av n={p.name} g={p.gender} s={38}/><div style={{flex:1}}><div style={{fontSize:15,fontWeight:600}}>{p.name}</div></div>{isMe(p.id)&&<span style={{color:C.meB,fontWeight:700}}>👤</span>}</button>)}
-        </div>
-      </div>
-    </div>}
-
-    {view==="vt"&&<div style={{position:"fixed",top:56,left:0,right:0,bottom:0,background:C.bg,overflow:"hidden"}}>
-      <div style={{position:"absolute",bottom:16,left:"50%",transform:"translateX(-50%)",zIndex:50,display:"flex",gap:6,background:C.w,borderRadius:12,padding:6,boxShadow:`0 3px 14px ${C.shdD}`,border:`1px solid ${C.brd}`}}>
-        <button onClick={()=>setZoom(z=>Math.min(3,z+.12))} style={zb}>+</button>
-        <button onClick={()=>setZoom(z=>Math.max(.05,z-.12))} style={zb}>−</button>
-        <button onClick={fitV} style={{...zb,width:"auto",padding:"0 14px",fontSize:13}}>{t.fit}</button>
-      </div>
-      <p style={{position:"absolute",bottom:56,left:"50%",transform:"translateX(-50%)",fontSize:11,color:C.txtL,whiteSpace:"nowrap",zIndex:50}}>{t.zoom}</p>
-      <div ref={cr} onMouseDown={onMD} onMouseMove={onMM} onMouseUp={onMU} onMouseLeave={onMU} onWheel={onWh} onTouchStart={onTS} onTouchMove={onTM} onTouchEnd={onTE} style={{width:"100%",height:"100%",cursor:drag?"grabbing":"grab",touchAction:"none"}}>
-        <svg style={{position:"absolute",inset:0,width:"100%",height:"100%",pointerEvents:"none"}}><g transform={`translate(${pan.x},${pan.y}) scale(${zoom})`}>
-          {L.lines.map((l,i)=><line key={i} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke={C.line} strokeWidth={2} strokeLinecap="round"/>)}
-          {L.sL.map((l,i)=><line key={`s${i}`} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke={C.spL} strokeWidth={2.5} strokeDasharray="5,4"/>)}
-        </g></svg>
-        <div style={{transform:`translate(${pan.x}px,${pan.y}px) scale(${zoom})`,transformOrigin:"0 0",position:"absolute",top:0,left:0}}>
-          {Object.entries(L.pos).map(([id,p])=>{const person=pm[id];if(!person)return null;const me=isMe(id);const r=rel(id);return(
-            <div key={id} className="vn" onClick={e=>{e.stopPropagation();openP(id)}} style={{position:"absolute",left:p.x,top:p.y,width:NW,height:NH,background:me?C.meH:C.nodeBg,border:`2px solid ${me?C.meB:C.brd}`,borderTop:`3px solid ${gc(person.gender)}`,borderRadius:10,cursor:"pointer",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",padding:3,boxShadow:me?`0 0 12px ${C.meB}44`:`0 2px 6px ${C.shd}`}}>
-              <Av n={person.name} g={person.gender} s={28} mini/>
-              <div style={{fontSize:9,fontWeight:600,marginTop:2,textAlign:"center",lineHeight:1.1,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",width:"100%",padding:"0 2px",boxSizing:"border-box"}}>{person.name.split(" ")[0]}</div>
-              {r&&<div style={{fontSize:7.5,color:me?C.meB:C.txtL,marginTop:1,textAlign:"center",fontWeight:me?700:400,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",width:"100%",padding:"0 2px",boxSizing:"border-box"}}>{r}</div>}
-            </div>)})}
-        </div>
-      </div>
-    </div>}
-
-    <div style={{maxWidth:700,margin:"0 auto",padding:"0 14px 60px",display:view==="vt"?"none":"block"}}>
-      {view==="home"&&<>
-        {meId&&pm[meId]&&<div onClick={()=>{setMePicker(true);setMeSearch("")}} style={{background:C.meH,border:`2px solid ${C.meB}`,borderRadius:12,padding:"10px 14px",margin:"12px 0 10px",display:"flex",alignItems:"center",gap:10,cursor:"pointer"}}>
-          <Av n={pm[meId].name} g={pm[meId].gender} s={34}/>
-          <div style={{flex:1}}><div style={{fontSize:13,color:C.meB,fontWeight:600}}>{t.viewAs}: <strong>{pm[meId].name}</strong></div><div style={{fontSize:11,color:C.txtM}}>{t.change}</div></div>
-          <span>✏️</span>
-        </div>}
-        <input value={search} onChange={e=>setSearch(e.target.value)} placeholder={t.search} style={{width:"100%",padding:"12px 16px",fontSize:15,borderRadius:14,border:`2px solid ${C.brd}`,background:C.w,outline:"none",boxSizing:"border-box",marginBottom:10}}/>
-        <div style={{display:"flex",gap:6,marginBottom:12}}>
-          <button onClick={()=>setMode("grid")} style={{...tb,background:mode==="grid"?C.accBg:C.w,borderColor:mode==="grid"?C.acc:C.brd,color:mode==="grid"?C.acc:C.txtM}}>{t.everyone}</button>
-          <button onClick={()=>setMode("list")} style={{...tb,background:mode==="list"?C.accBg:C.w,borderColor:mode==="list"?C.acc:C.brd,color:mode==="list"?C.acc:C.txtM}}>{t.list}</button>
-          <button onClick={()=>{setView("vt");setTimeout(fitV,200)}} style={{...tb,background:C.w,borderColor:C.brd,color:C.txtM}}>{t.tree}</button>
-        </div>
-        {mode==="grid"&&sorted.map(p=><PRow key={p.id} p={p} onClick={()=>openP(p.id)} r={rel(p.id)} me={isMe(p.id)}/>)}
-        {mode==="list"&&trees.map((n,i)=><TN key={i} node={n} openP={openP} d={0} rel={rel} meId={meId}/>)}
-        {filtered.length===0&&<div style={{textAlign:"center",padding:40,color:C.txtL}}>{t.noRes} "{search}"</div>}
-      </>}
-
-      {view==="person"&&sel&&<div style={{padding:"18px 0"}}>
-        <div style={{textAlign:"center",marginBottom:18}}>
-          <Av n={sel.name} g={sel.gender} s={110}/>
-          <h2 style={{fontFamily:"'Merriweather',serif",fontSize:22,fontWeight:700,margin:"12px 0 4px"}}>{sel.name}{isMe(sel.id)?" 👤":""}</h2>
-          {rel(sel.id)&&<p style={{fontSize:16,color:C.meB,margin:0,fontWeight:600}}>{rel(sel.id)}</p>}
-        </div>
-        <div style={{background:C.w,borderRadius:14,border:`1.5px solid ${C.brd}`,overflow:"hidden"}}>
-          <div style={{padding:"10px 16px",background:C.warm,fontWeight:600,fontSize:15,color:C.acc}}>{t.conn}</div>
-          {sel.parentId&&pm[sel.parentId]&&<RRow p={pm[sel.parentId]} onClick={()=>openP(sel.parentId)} r={rel(sel.parentId)}/>}
-          {sel.spouseId&&pm[sel.spouseId]&&<RRow p={pm[sel.spouseId]} onClick={()=>openP(sel.spouseId)} r={rel(sel.spouseId)}/>}
-          {ck(sel.id).map(c=><RRow key={c.id} p={c} onClick={()=>openP(c.id)} r={rel(c.id)}/>)}
-          {sel.parentId&&DATA.filter(p=>p.parentId===sel.parentId&&p.id!==sel.id).map(s=><RRow key={s.id} p={s} onClick={()=>openP(s.id)} r={rel(s.id)}/>)}
-        </div>
-      </div>}
     </div>
-    <div style={{textAlign:"center",padding:"16px 0 30px",fontSize:11,color:C.txtL,display:view==="vt"?"none":"block"}}>Made with ❤️ for the Desai family</div>
+
+    <div style={{position:"absolute",bottom:16,left:"50%",transform:"translateX(-50%)",
+      display:"flex",gap:8,alignItems:"center"}}>
+      <button onClick={()=>setZ(v=>Math.min(3,v+.15))} style={btn} className="press" aria-label="zoom in">+</button>
+      <button onClick={()=>setZ(v=>Math.max(.06,v-.15))} style={btn} className="press" aria-label="zoom out">−</button>
+      <button onClick={fit} style={{...btn,width:"auto",padding:"0 18px",fontSize:15}} className={"press "+(lang==="gu"?"gu":"")}>{t.fit}</button>
+    </div>
+    <p className={lang==="gu"?"gu":""} style={{position:"absolute",top:10,left:"50%",transform:"translateX(-50%)",
+      fontSize:12.5,color:"var(--ink-3)",whiteSpace:"nowrap",background:"rgba(246,242,232,.9)",
+      padding:"5px 12px",borderRadius:999,border:"1px solid var(--rule)"}}>{t.zoomHint}</p>
   </div>;
 }
 
-const tb={flex:1,padding:"10px 4px",borderRadius:10,border:"2px solid",fontSize:12,fontWeight:600,cursor:"pointer",background:"#fff"};
-const zb={width:34,height:34,borderRadius:8,border:`1.5px solid ${C.brd}`,background:C.w,color:C.txt,cursor:"pointer",fontSize:17,display:"flex",alignItems:"center",justifyContent:"center",fontWeight:700};
+/* ══════════════ WHERE WE'RE FROM ══════════════ */
+function Roots({t,lang,onBack,onOpen}){
+  const byVillage=useMemo(()=>{
+    const m={};
+    DATA.forEach(p=>{const v=(p.village||"").trim();if(!v)return;(m[v]=m[v]||[]).push(p)});
+    return Object.entries(m).sort((a,b)=>b[1].length-a[1].length);
+  },[]);
+  const byCity=useMemo(()=>{
+    const m={};
+    DATA.forEach(p=>{const c=(p.city||"").trim();if(!c)return;(m[c]=m[c]||[]).push(p)});
+    return Object.entries(m).sort((a,b)=>b[1].length-a[1].length);
+  },[]);
 
-ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+  const Group=({label,list})=><div className="card" style={{padding:"14px 16px",marginBottom:10}}>
+    <div style={{display:"flex",alignItems:"baseline",gap:10,marginBottom:8}}>
+      <h3 className="serif" style={{fontSize:19,fontWeight:600}}>{label}</h3>
+      <span style={{fontSize:13.5,color:"var(--ink-3)"}}>{list.length}</span>
+    </div>
+    <div style={{display:"flex",flexWrap:"wrap",gap:7}}>
+      {list.map(p=><button key={p.id} onClick={()=>onOpen(p.id)} className="press"
+        style={{padding:"8px 13px",borderRadius:999,border:"1px solid var(--rule)",
+          background:"var(--paper-2)",fontSize:14.5,fontWeight:600,minHeight:40}}>{p.name.split(" ")[0]}</button>)}
+    </div>
+  </div>;
+
+  return <Screen title={t.roots} hint={t.rootsHint} lang={lang} onBack={onBack} t={t}>
+    {byVillage.length===0&&byCity.length===0
+      ? <Empty lang={lang}>{t.noVillage}<br/><span style={{fontSize:14,opacity:.8}}>
+          {lang==="gu"?"નોંધપોથીમાં village અને city ભરો.":"Fill in village and city in the register."}</span></Empty>
+      : <>
+        {byVillage.length>0&&<>
+          <h2 className={"serif "+(lang==="gu"?"gu":"")} style={{fontSize:15,fontWeight:700,letterSpacing:".04em",
+            color:"var(--ink-3)",margin:"4px 0 10px"}}>{lang==="gu"?"મૂળ ગામ":"NATIVE VILLAGE"}</h2>
+          {byVillage.map(([v,list])=><Group key={v} label={v} list={list}/>)}
+        </>}
+        {byCity.length>0&&<>
+          <h2 className={"serif "+(lang==="gu"?"gu":"")} style={{fontSize:15,fontWeight:700,letterSpacing:".04em",
+            color:"var(--ink-3)",margin:"22px 0 10px"}}>{lang==="gu"?"આજે ક્યાં રહે છે":"LIVING NOW"}</h2>
+          {byCity.map(([c,list])=><Group key={c} label={c} list={list}/>)}
+        </>}
+      </>}
+  </Screen>;
+}
+
+/* ══════════════ HOW ARE TWO PEOPLE RELATED ══════════════ */
+function Connect({t,lang,M,onBack,onOpen}){
+  const [a,setA]=useState("");
+  const [b,setB]=useState("");
+  const sorted=useMemo(()=>[...DATA].sort((x,y)=>x.name.localeCompare(y.name)),[]);
+  const r=a&&b&&a!==b?relate(a,b,M):null;
+  const path=a&&b&&a!==b?pathBetween(a,b,M):null;
+
+  const sel=(val,set,label)=><label style={{display:"block",marginBottom:14}}>
+    <span className={lang==="gu"?"gu":""} style={{display:"block",fontSize:13.5,fontWeight:700,
+      color:"var(--ink-3)",marginBottom:6}}>{label}</span>
+    <select value={val} onChange={e=>set(e.target.value)}
+      style={{width:"100%",padding:"14px 15px",fontSize:16.5,minHeight:52,borderRadius:12,
+        background:"var(--card)",border:"1px solid var(--rule)",outline:"none",
+        appearance:"none",boxShadow:"var(--shadow)"}}>
+      <option value="">{t.pickOne}</option>
+      {sorted.map(p=><option key={p.id} value={p.id}>{p.name}{p.nickname?" ("+p.nickname+")":""}</option>)}
+    </select>
+  </label>;
+
+  return <Screen title={t.connect} hint={t.connectHint} lang={lang} onBack={onBack} t={t}>
+    {sel(a,setA,t.personA)}
+    {sel(b,setB,t.personB)}
+    <button onClick={()=>{const x=a;setA(b);setB(x)}} className={"press "+(lang==="gu"?"gu":"")}
+      style={{padding:"11px 18px",minHeight:46,borderRadius:999,border:"1px solid var(--rule)",
+        background:"var(--paper-2)",fontSize:15,fontWeight:600}}>⇅ {t.swap}</button>
+
+    {r&&<div className="card fade" style={{marginTop:20,padding:"20px 18px"}}>
+      <p style={{fontSize:17,lineHeight:1.6}}>
+        <strong>{M[b].name}</strong>
+        <span className={lang==="gu"?"gu":""} style={{color:"var(--ink-3)"}}> {t.isThe} </span>
+        <strong className={lang==="gu"?"gu":""} style={{color:"var(--madder)",fontSize:20}}>{L(r,lang)}</strong>
+        <span className={lang==="gu"?"gu":""} style={{color:"var(--ink-3)"}}> {t.ofB} </span>
+        <strong>{M[a].name}</strong>
+      </p>
+      {path&&path.length>1&&<div style={{marginTop:16,paddingTop:14,borderTop:"1px solid var(--rule)"}}>
+        {path.map((id,i)=><div key={id} style={{display:"flex",gap:10,alignItems:"center",padding:"5px 0",
+          fontSize:15.5,opacity:i===0||i===path.length-1?1:.72}}>
+          <span style={{width:8,height:8,borderRadius:"50%",flexShrink:0,
+            background:i===0?"var(--marigold)":i===path.length-1?"var(--madder)":"var(--rule)"}}/>
+          <button onClick={()=>onOpen(id)} style={{fontWeight:i===0||i===path.length-1?700:400,textAlign:"left"}}>
+            {M[id].name}</button>
+        </div>)}
+      </div>}
+    </div>}
+  </Screen>;
+}
+
+/* ══════════════ TIMELINE ══════════════ */
+function Timeline({t,lang,onBack,onOpen}){
+  const events=useMemo(()=>{
+    const out=[];
+    DATA.forEach(p=>{
+      const y=parseInt(String(p.dob||"").slice(0,4));
+      if(y)out.push({p,year:y,kind:"born"});
+      const dy=parseInt(String(p.dod||"").slice(0,4));
+      if(dy)out.push({p,year:dy,kind:"died"});
+    });
+    return out.sort((a,b)=>a.year-b.year);
+  },[]);
+
+  const decades=useMemo(()=>{
+    const m={};
+    events.forEach(e=>{const d=Math.floor(e.year/10)*10;(m[d]=m[d]||[]).push(e)});
+    return Object.entries(m).sort((a,b)=>a[0]-b[0]);
+  },[events]);
+
+  return <Screen title={t.timeline} hint={t.timelineHint} lang={lang} onBack={onBack} t={t}>
+    {!events.length
+      ? <Empty lang={lang}>{t.noDates}<br/><span style={{fontSize:14,opacity:.8}}>{t.noDatesHint}</span></Empty>
+      : decades.map(([dec,list])=><div key={dec} style={{display:"flex",gap:16,marginBottom:6}}>
+          <div className="serif" style={{width:66,flexShrink:0,fontSize:19,fontWeight:700,
+            color:"var(--madder)",paddingTop:14}}>{dec}s</div>
+          <div style={{flex:1,borderLeft:"2px solid var(--rule)",paddingLeft:16}}>
+            {list.map((e,i)=><button key={i} onClick={()=>onOpen(e.p.id)} className="press tap"
+              style={{display:"flex",alignItems:"center",gap:12,width:"100%",padding:"11px 12px",
+                textAlign:"left",borderRadius:12,marginBottom:6,background:"var(--card)",
+                border:"1px solid var(--rule)",boxShadow:"var(--shadow)"}}>
+              <Face p={e.p} size={40}/>
+              <span style={{flex:1,minWidth:0}}>
+                <span className="name" style={{display:"block",fontSize:16.5,fontWeight:600}}>{e.p.name}</span>
+                <span className={lang==="gu"?"gu":""} style={{fontSize:14,color:"var(--ink-3)"}}>
+                  {e.kind==="born"?t.born:t.died} · {e.year}</span>
+              </span>
+              <span style={{fontSize:18}}>{e.kind==="born"?"🌱":"✦"}</span>
+            </button>)}
+          </div>
+        </div>)}
+  </Screen>;
+}
+
+/* ══════════════ QUIZ ══════════════
+   Questions are generated from whatever the register actually holds, so it
+   stays playable before any dates or photos arrive. */
+function buildQuiz(M,meId,lang,n=10){
+  const people=DATA.filter(p=>M[p.id]);
+  const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
+  const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+  const qs=[];const used=new Set();
+
+  const withParent=people.filter(p=>p.p&&M[p.p]);
+  const withSpouse=people.filter(p=>p.s&&M[p.s]);
+  const withNick=people.filter(p=>(p.nickname||"").trim());
+
+  const makers=[];
+
+  if(withParent.length>3)makers.push(()=>{
+    const p=pick(withParent);
+    const right=M[p.p].name;
+    const wrong=shuffle(people.filter(x=>x.id!==p.p&&x.id!==p.id).map(x=>x.name)).slice(0,3);
+    return{q:(lang==="gu"?p.name+" ના માતા-પિતા કોણ?":"Who is "+p.name+"'s parent?"),
+      options:shuffle([right,...wrong]),answer:right};
+  });
+
+  if(withSpouse.length>3)makers.push(()=>{
+    const p=pick(withSpouse);
+    const right=M[p.s].name;
+    const wrong=shuffle(people.filter(x=>x.id!==p.s&&x.id!==p.id).map(x=>x.name)).slice(0,3);
+    return{q:(lang==="gu"?p.name+" ના પતિ/પત્ની કોણ?":"Who is "+p.name+" married to?"),
+      options:shuffle([right,...wrong]),answer:right};
+  });
+
+  if(meId&&people.length>6)makers.push(()=>{
+    const p=pick(people.filter(x=>x.id!==meId));
+    const r=relate(meId,p.id,M);
+    const right=L(r,lang);
+    const pool=new Set();
+    for(let i=0;i<40&&pool.size<8;i++){
+      const q=pick(people.filter(x=>x.id!==meId&&x.id!==p.id));
+      const lr=L(relate(meId,q.id,M),lang);
+      if(lr&&lr!==right)pool.add(lr);
+    }
+    const wrong=shuffle([...pool]).slice(0,3);
+    if(wrong.length<3)return null;
+    return{q:(lang==="gu"?p.name+" તમારા શું થાય?":"How is "+p.name+" related to you?"),
+      options:shuffle([right,...wrong]),answer:right};
+  });
+
+  if(withNick.length>3)makers.push(()=>{
+    const p=pick(withNick);
+    const right=p.name;
+    const wrong=shuffle(people.filter(x=>x.id!==p.id).map(x=>x.name)).slice(0,3);
+    return{q:(lang==="gu"?"“"+p.nickname+"” કોનું હુલામણું નામ છે?":"Whose pet name is “"+p.nickname+"”?"),
+      options:shuffle([right,...wrong]),answer:right};
+  });
+
+  if(!makers.length)return[];
+  let guard=0;
+  while(qs.length<n&&guard++<200){
+    const made=pick(makers)();
+    if(made&&made.options.length===4&&!used.has(made.q)){used.add(made.q);qs.push(made)}
+  }
+  return qs;
+}
+
+function Quiz({t,lang,M,meId,onBack}){
+  const [qs,setQs]=useState(null);
+  const [i,setI]=useState(0);
+  const [picked,setPicked]=useState(null);
+  const [score,setScore]=useState(0);
+
+  const begin=()=>{setQs(buildQuiz(M,meId,lang));setI(0);setPicked(null);setScore(0)};
+
+  if(!qs)return <Screen title={t.quiz} hint={t.quizHint} lang={lang} onBack={onBack} t={t}>
+    <button onClick={begin} className={"press "+(lang==="gu"?"gu":"")}
+      style={{width:"100%",padding:"17px",minHeight:56,borderRadius:12,background:"var(--marigold)",
+        color:"var(--ink)",fontSize:18,fontWeight:700,boxShadow:"var(--shadow)"}}>{t.start}</button>
+  </Screen>;
+
+  if(!qs.length)return <Screen title={t.quiz} lang={lang} onBack={onBack} t={t}>
+    <Empty lang={lang}>{t.nothingYet}</Empty></Screen>;
+
+  if(i>=qs.length)return <Screen title={t.quiz} lang={lang} onBack={onBack} t={t}>
+    <div className="card" style={{padding:"30px 20px",textAlign:"center"}}>
+      <div className="serif" style={{fontSize:46,fontWeight:700,color:"var(--madder)"}}>{score}/{qs.length}</div>
+      <p className={lang==="gu"?"gu":""} style={{marginTop:8,fontSize:16,color:"var(--ink-3)"}}>
+        {t.score.replace("%a",score).replace("%b",qs.length)}</p>
+      <button onClick={begin} className={"press "+(lang==="gu"?"gu":"")}
+        style={{marginTop:20,padding:"14px 26px",minHeight:52,borderRadius:999,
+          background:"var(--marigold)",color:"var(--ink)",fontSize:17,fontWeight:700}}>{t.again}</button>
+    </div>
+  </Screen>;
+
+  const q=qs[i];
+  return <Screen title={t.quiz} lang={lang} onBack={onBack} t={t}>
+    <div style={{display:"flex",gap:5,marginBottom:18}}>
+      {qs.map((_,n)=><span key={n} style={{flex:1,height:5,borderRadius:3,
+        background:n<i?"var(--marigold)":n===i?"var(--ink-3)":"var(--rule)"}}/>)}
+    </div>
+    <p className={lang==="gu"?"gu":""} style={{fontSize:20,fontWeight:600,lineHeight:1.4,marginBottom:18}}>{q.q}</p>
+    {q.options.map(o=>{
+      const chosen=picked===o, right=picked&&o===q.answer;
+      return <button key={o} disabled={!!picked}
+        onClick={()=>{setPicked(o);if(o===q.answer)setScore(s=>s+1)}}
+        className={"press tap "+(lang==="gu"?"gu":"")}
+        style={{display:"block",width:"100%",textAlign:"left",padding:"15px 16px",marginBottom:9,
+          borderRadius:12,fontSize:16.5,fontWeight:600,
+          background:right?"rgba(110,126,99,.22)":chosen?"rgba(168,50,60,.16)":"var(--card)",
+          border:`1px solid ${right?"var(--sage)":chosen?"var(--madder)":"var(--rule)"}`,
+          boxShadow:"var(--shadow)"}}>{o}</button>;
+    })}
+    {picked&&<button onClick={()=>{setI(i+1);setPicked(null)}} className={"press "+(lang==="gu"?"gu":"")}
+      style={{width:"100%",marginTop:10,padding:"15px",minHeight:54,borderRadius:12,
+        background:"var(--ink)",color:"var(--paper)",fontSize:17,fontWeight:700}}>{t.next} ›</button>}
+  </Screen>;
+}
+
+/* ══════════════ PRINTABLE TREE ══════════════
+   Rendered as one SVG so it scales to whatever paper it lands on. */
+function Poster({trees,t,lang,onBack}){
+  const TL=useMemo(()=>layout(trees),[trees]);
+  const b=TL.bounds,w=b.x1-b.x0,h=b.y1-b.y0;
+  return <div className="above-nav" style={{minHeight:"100vh"}}>
+    <div className="topbar safe-x no-print">
+      <div style={{maxWidth:960,margin:"0 auto",padding:"8px 14px",display:"flex",gap:10,alignItems:"center"}}>
+        <button onClick={onBack} className={"press "+(lang==="gu"?"gu":"")}
+          style={{display:"inline-flex",alignItems:"center",gap:6,minHeight:48,padding:"11px 20px 11px 14px",
+            borderRadius:999,background:"rgba(237,231,216,.13)",border:"1px solid rgba(237,231,216,.3)",
+            color:"var(--paper)",fontSize:17,fontWeight:600}}>
+          <span aria-hidden="true" style={{fontSize:24,lineHeight:1,marginTop:-2}}>‹</span>{t.back}</button>
+        <button onClick={()=>window.print()} className={"press "+(lang==="gu"?"gu":"")}
+          style={{marginLeft:"auto",minHeight:48,padding:"12px 20px",borderRadius:999,
+            background:"var(--marigold)",color:"var(--ink)",fontSize:16,fontWeight:700}}>⎙ {t.print}</button>
+      </div>
+    </div>
+    <div className="safe-x no-print" style={{background:"var(--ink)",color:"var(--paper)"}}>
+      <div style={{maxWidth:960,margin:"0 auto",padding:"8px 20px 22px"}}>
+        <h1 className={"serif "+(lang==="gu"?"gu":"")} style={{fontSize:26,fontWeight:600}}>{t.poster}</h1>
+        <p className={lang==="gu"?"gu":""} style={{fontSize:15,opacity:.68,marginTop:7,maxWidth:"46ch"}}>{t.posterHint}</p>
+      </div>
+    </div>
+    <div style={{padding:"18px 12px",overflowX:"auto"}}>
+      <div className="poster-sheet" style={{background:"#fff",border:"1px solid var(--rule)",
+        borderRadius:10,padding:20,boxShadow:"var(--shadow-lg)",minWidth:640}}>
+        <h2 className="serif" style={{fontSize:22,fontWeight:700,textAlign:"center",marginBottom:4,color:"#16233C"}}>
+          {lang==="gu"?"દેસાઈ વહી":"Desai Vahi"}</h2>
+        <p style={{textAlign:"center",fontSize:12,color:"#5A6981",marginBottom:14}}>
+          {DATA.length} {t.people} · {new Date().getFullYear()}</p>
+        <svg viewBox={`${b.x0} ${b.y0} ${w} ${h}`} style={{width:"100%",height:"auto",display:"block"}}>
+          {TL.lines.map((l,i)=><line key={i} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2}
+            stroke="#8C8578" strokeWidth={1.6}/>)}
+          {TL.spouse.map((l,i)=><line key={"s"+i} x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2}
+            stroke="#A8323C" strokeWidth={2} strokeDasharray="4,3"/>)}
+          {Object.entries(TL.pos).map(([id,p])=>{
+            const q=DATA.find(x=>x.id===id);if(!q)return null;
+            const parts=q.name.split(" ");
+            return <g key={id}>
+              <rect x={p.x} y={p.y} width={NW} height={NH} rx={8}
+                fill="#FBF8F1" stroke="#CFC5AE" strokeWidth={1.2}/>
+              <rect x={p.x} y={p.y} width={NW} height={4} rx={2}
+                fill={q.g==="female"?"#A8323C":"#3D5A8A"}/>
+              <text x={p.x+NW/2} y={p.y+34} textAnchor="middle"
+                fontSize={17} fontWeight="700" fill="#16233C"
+                fontFamily="Fraunces, Georgia, serif">{parts[0]}</text>
+              <text x={p.x+NW/2} y={p.y+54} textAnchor="middle"
+                fontSize={13} fill="#5A6981" fontFamily="Karla, sans-serif">{parts.slice(1).join(" ")}</text>
+              {q.nickname&&<text x={p.x+NW/2} y={p.y+72} textAnchor="middle"
+                fontSize={12} fill="#C8892A" fontFamily="Karla, sans-serif">“{q.nickname}”</text>}
+              {q.dod&&<text x={p.x+NW-11} y={p.y+NH-9} textAnchor="middle" fontSize={12} fill="#5A6981">✦</text>}
+            </g>;
+          })}
+        </svg>
+      </div>
+    </div>
+  </div>;
+}
+
+/* ══════════════ DATES ══════════════
+   Birthdays on the Gregorian calendar, remembrances on the lunar one. */
+function Dates({t,lang,rel,onOpen}){
+  const soon=useMemo(()=>upcoming(DATA,150),[]);
+  const when=e=>e.days===0?t.today:e.days===1?t.tomorrow:t.inDays.replace("%d",e.days);
+  const fmt=d=>d.toLocaleDateString(lang==="gu"?"gu-IN":"en-GB",{day:"numeric",month:"short"});
+
+  if(!soon.length)return <div style={{paddingTop:10}}>
+    <Empty lang={lang}>{t.noDates}<br/><span style={{fontSize:14,opacity:.85}}>{t.noDatesHint}</span></Empty>
+  </div>;
+
+  return <div style={{paddingTop:14}}>
+    <button onClick={()=>download("desai-vahi.ics",icsFor(soon,lang),"text/calendar;charset=utf-8")}
+      className={"press "+(lang==="gu"?"gu":"")}
+      style={{width:"100%",marginBottom:16,padding:"14px",minHeight:52,borderRadius:12,
+        background:"var(--card)",border:"1px solid var(--rule)",fontSize:16,fontWeight:700,
+        boxShadow:"var(--shadow)"}}>🗓 {t.addCal}</button>
+
+    {soon.map((e,i)=><button key={e.kind+e.p.id+i} onClick={()=>onOpen(e.p.id)}
+      className="press tap" style={{display:"flex",alignItems:"center",gap:14,width:"100%",
+        padding:"14px 12px",textAlign:"left",borderRadius:12,marginBottom:7,
+        background:"var(--card)",border:"1px solid var(--rule)",boxShadow:"var(--shadow)",
+        borderLeft:`4px solid ${e.kind==="birthday"?"var(--sage)":e.kind==="anniversary"?"var(--marigold)":"var(--ink-3)"}`}}>
+      <Face p={e.p} size={48}/>
+      <span style={{flex:1,minWidth:0}}>
+        <span className="name" style={{display:"block",fontSize:17,fontWeight:600}}>
+          {e.partner?e.p.name+" & "+e.partner.name:e.p.name}</span>
+        <span className={lang==="gu"?"gu":""} style={{display:"block",fontSize:14.5,color:"var(--ink-3)",marginTop:2}}>
+          {e.kind==="birthday"
+            ? (lang==="gu"? t.birthday+(e.turning?" · "+e.turning+" "+t.yearsSince:"")
+                          : t.birthday+(e.turning?" · "+t.turning+" "+e.turning:""))
+            : e.kind==="anniversary"
+            ? t.anniversary+(e.turning?" · "+e.turning+" "+t.yearsSince:"")
+            : t.remembrance+" · "+(lang==="gu"?e.tithiGu:e.tithi)}
+        </span>
+      </span>
+      <span style={{textAlign:"right",flexShrink:0}}>
+        <span className="serif" style={{display:"block",fontSize:17,fontWeight:700,
+          color:e.kind==="birthday"?"var(--sage)":e.kind==="anniversary"?"var(--marigold)":"var(--madder)"}}>{fmt(e.date)}</span>
+        <span className={lang==="gu"?"gu":""} style={{display:"block",fontSize:12.5,color:"var(--ink-3)"}}>{when(e)}</span>
+      </span>
+    </button>)}
+  </div>;
+}
+
+/* ══════════════ PERSON ══════════════ */
+function Person({p,t,lang,M,rel,kidsOf,meId,depth,maxGen,onBack,onOpen,path,showPath,setShowPath}){
+  const r=rel(p.id), isMe=p.id===meId;
+  const parents=[p.p&&M[p.p],p.p&&M[p.p]?.s&&M[M[p.p].s]].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i);
+  const kids=kidsOf(p.id);
+  const sibs=p.p?DATA.filter(x=>x.p===p.p&&x.id!==p.id).sort(byAge):[];
+  const sp=p.s&&M[p.s];
+
+  const fmtD=d=>{if(!d)return"";const s=String(d);if(s.length<=4)return s;
+    const loc=lang==="gu"?"gu-IN":"en-GB";
+    const dm=dayMonth(s);
+    /* No year recorded — show the day and month and don't invent one. */
+    if(dm&&!dm.y)return new Date(2000,dm.mo,dm.d).toLocaleDateString(loc,{day:"numeric",month:"long"});
+    const dt=new Date(s);return isNaN(dt)?s:dt.toLocaleDateString(loc,{day:"numeric",month:"long",year:"numeric"})};
+
+  /* Shraddh falls on the tithi, so work it out from the date of death. */
+  const remembrance=useMemo(()=>{
+    const dd=fullDate(p.dod);if(!dd)return null;
+    const pc=panchang(dd);
+    const next=nextTithi(pc.monthIndex,pc.tithi,new Date());
+    return{label:tithiLabel(pc,lang),next};
+  },[p.dod,lang]);
+
+  const Mini=({x})=>{const rr=rel(x.id);return(
+    <button onClick={()=>onOpen(x.id)} className="press tap" style={{display:"flex",alignItems:"center",gap:12,width:"100%",
+      padding:"13px 12px",textAlign:"left",borderRadius:12,marginBottom:6,
+      background:"var(--card)",border:"1px solid var(--rule)",boxShadow:"var(--shadow)"}}>
+      <Face p={x} size={46}/>
+      <span style={{flex:1,minWidth:0}}>
+        <span className="name" style={{display:"block",fontSize:17.5,fontWeight:600}}>{x.name}</span>
+        {rr&&!rr.self&&<span className={lang==="gu"?"gu":""} style={{display:"block",fontSize:15,color:"var(--ink-2)",marginTop:2}}>{L(rr,lang)}</span>}
+      </span>
+      <span aria-hidden="true" style={{color:"var(--ink-3)",fontSize:22,flexShrink:0}}>›</span>
+    </button>)};
+
+  const Sec=({title,children})=>children&&React.Children.count(children)>0?
+    <section style={{marginTop:26}}>
+      <h3 className={lang==="gu"?"gu":""} style={{fontSize:13,fontWeight:700,letterSpacing:".05em",
+        color:"var(--ink-3)",marginBottom:8,textTransform:"uppercase"}}>{title}</h3>
+      {children}
+    </section>:null;
+
+  return <div className="above-nav" style={{minHeight:"100vh"}}>
+    <div className="topbar safe-x">
+      <div style={{maxWidth:680,margin:"0 auto",padding:"8px 14px"}}>
+        <button onClick={onBack} className={"press "+(lang==="gu"?"gu":"")}
+          style={{display:"inline-flex",alignItems:"center",gap:6,minHeight:48,
+            padding:"11px 20px 11px 14px",borderRadius:999,
+            background:"rgba(237,231,216,.13)",border:"1px solid rgba(237,231,216,.3)",
+            color:"var(--paper)",fontSize:17,fontWeight:600}}>
+          <span aria-hidden="true" style={{fontSize:24,lineHeight:1,marginTop:-2}}>‹</span>{t.back}</button>
+      </div>
+    </div>
+
+    <div className="safe-x" style={{background:"var(--ink)",color:"var(--paper)"}}>
+      <div style={{maxWidth:680,margin:"0 auto",padding:"10px 20px 28px"}}>
+        <div style={{display:"flex",gap:18,alignItems:"flex-start"}}>
+          <Face p={p} size={104} ring={isMe?"var(--marigold)":"rgba(237,231,216,.45)"}/>
+          <div style={{flex:1,minWidth:0,paddingTop:2}}>
+            <h1 className="serif name" style={{fontSize:26,fontWeight:600,lineHeight:1.15,letterSpacing:"-.02em"}}>{p.name}</h1>
+            {/* what the family actually calls them */}
+            {p.nickname&&<p className="serif" style={{fontSize:19,marginTop:4,fontStyle:"italic",color:"var(--marigold)"}}>“{p.nickname}”</p>}
+            {r&&<p className={lang==="gu"?"gu":""} style={{fontSize:17,marginTop:5,
+              color:isMe?"var(--marigold)":"var(--paper)",opacity:isMe?1:.82,fontWeight:isMe?700:500}}>{L(r,lang)}</p>}
+            <p style={{fontSize:12.5,opacity:.5,marginTop:7}}>{t.gen} {depth+1} {t.of} {maxGen}</p>
+          </div>
+        </div>
+        {!isMe&&<button onClick={()=>setShowPath(s=>!s)} aria-expanded={showPath}
+          className={"press "+(lang==="gu"?"gu":"")}
+          style={{marginTop:18,fontSize:16,fontWeight:700,color:"var(--marigold)",minHeight:48,
+            border:"1px solid rgba(200,137,42,.5)",borderRadius:999,padding:"12px 20px",
+            background:"rgba(200,137,42,.10)"}}>
+          {t.howRelated} {showPath?"▴":"▾"}</button>}
+        {showPath&&path&&<div className="fade" style={{marginTop:13,padding:"14px 16px",background:"rgba(237,231,216,.08)",
+          borderRadius:12,border:"1px solid rgba(237,231,216,.2)"}}>
+          {path.map((id,i)=>{const q=M[id],qr=rel(id);return <div key={id} style={{display:"flex",gap:9,alignItems:"center",
+            padding:"5px 0",fontSize:14.5,opacity:i===0||i===path.length-1?1:.72}}>
+            <span style={{width:7,height:7,borderRadius:"50%",flexShrink:0,
+              background:i===0?"var(--marigold)":i===path.length-1?"var(--madder)":"rgba(237,231,216,.45)"}}/>
+            <span style={{fontWeight:i===0||i===path.length-1?600:400}}>{q.name}</span>
+            {qr&&!qr.self&&<span className={lang==="gu"?"gu":""} style={{opacity:.6,fontSize:13}}>· {L(qr,lang)}</span>}
+          </div>})}
+        </div>}
+      </div>
+    </div>
+
+    <div className="safe-x">
+    <div style={{maxWidth:680,margin:"0 auto",padding:"0 20px"}}>
+      {(p.dob||p.dod||p.anniv||p.village||p.city||p.address||p.phone||p.email)&&
+       <div className="card" style={{marginTop:20,padding:"15px 17px"}}>
+        {p.dob&&<Fact k={t.born} v={fmtD(p.dob)} lang={lang}/>}
+        {p.dod&&<Fact k={t.died} v={fmtD(p.dod)} lang={lang}/>}
+        {p.anniv&&<Fact k={t.married} v={fmtD(p.anniv)} lang={lang}/>}
+        {p.village&&<Fact k={t.from} v={p.village} lang={lang}/>}
+        {p.city&&<Fact k={t.lives} v={p.city} lang={lang}/>}
+        {p.address&&<Fact k={t.address} v={p.address} lang={lang}/>}
+        {p.phone&&<Fact k={t.call} v={p.phone} href={"tel:"+p.phone.replace(/\s/g,"")} lang={lang}/>}
+        {p.email&&<Fact k={t.mail} v={p.email} href={"mailto:"+p.email} lang={lang}/>}
+      </div>}
+
+      {/* Shraddh is kept on the tithi, never the Gregorian date. */}
+      {remembrance&&<div className="card" style={{marginTop:14,padding:"15px 17px",
+        borderLeft:"4px solid var(--madder)"}}>
+        <div className={lang==="gu"?"gu":""} style={{fontSize:13,fontWeight:700,letterSpacing:".05em",
+          color:"var(--ink-3)",textTransform:"uppercase",marginBottom:6}}>{t.remembrance}</div>
+        <div className={"serif "+(lang==="gu"?"gu":"")} style={{fontSize:21,fontWeight:600,color:"var(--madder)"}}>
+          {remembrance.label}</div>
+        {remembrance.next&&<div style={{fontSize:15,color:"var(--ink-2)",marginTop:5}}>
+          {remembrance.next.toLocaleDateString(lang==="gu"?"gu-IN":"en-GB",
+            {weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div>}
+      </div>}
+
+      {p.note&&<p className="serif" style={{marginTop:20,fontSize:17,lineHeight:1.65,fontStyle:"italic",
+        color:"var(--ink-2)",paddingLeft:15,borderLeft:"2px solid var(--madder)"}}>{p.note}</p>}
+
+      {/* Stories and recipes share one shape: a piece of text, a teller, a year. */}
+      <Sec title={t.stories}>{(p.stories||[]).map((s,i)=>
+        <div key={i} className="card" style={{padding:"16px 18px",marginBottom:8}}>
+          <p className="serif" style={{fontSize:16.5,lineHeight:1.7,whiteSpace:"pre-wrap"}}>{s.t}</p>
+          {(s.by||s.y)&&<p style={{fontSize:13.5,color:"var(--ink-3)",marginTop:10}}>
+            {t.toldBy} {s.by}{s.y?" · "+s.y:""}</p>}
+        </div>)}</Sec>
+
+      <Sec title={t.recipes}>{(p.recipes||[]).map((c,i)=>
+        <div key={i} className="card" style={{padding:"16px 18px",marginBottom:8,
+          borderLeft:"4px solid var(--marigold)"}}>
+          <h4 className="serif" style={{fontSize:19,fontWeight:700,marginBottom:7}}>{c.n}</h4>
+          <p style={{fontSize:16,lineHeight:1.7,whiteSpace:"pre-wrap"}}>{c.t}</p>
+          {c.by&&<p style={{fontSize:13.5,color:"var(--ink-3)",marginTop:10}}>{t.toldBy} {c.by}</p>}
+        </div>)}</Sec>
+
+      <Sec title={t.parents}>{parents.map(x=><Mini key={x.id} x={x}/>)}</Sec>
+      <Sec title={t.spouse}>{sp?<Mini x={sp}/>:null}</Sec>
+      <Sec title={t.children}>{kids.map(x=><Mini key={x.id} x={x}/>)}</Sec>
+      <Sec title={t.siblings}>{sibs.map(x=><Mini key={x.id} x={x}/>)}</Sec>
+    </div>
+    </div>
+  </div>;
+}
+
+/* ══════════════ IDENTITY PICKER ══════════════ */
+function Picker({t,lang,setLang,list,q,setQ,onPick,canClose,onClose}){
+  return <div className="safe-top safe-x" style={{minHeight:"100vh",background:"var(--ink)",color:"var(--paper)",display:"flex",flexDirection:"column"}}>
+    <div style={{maxWidth:560,width:"100%",margin:"0 auto",padding:"22px 22px 14px"}}>
+      <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:24}}>
+        <span style={{flex:1}}>
+          <h1 className={"serif "+(lang==="gu"?"gu":"")} style={{fontSize:25,fontWeight:600,letterSpacing:"-.02em"}}>{t.brand}</h1>
+          <p className={lang==="gu"?"gu":""} style={{fontSize:13.5,opacity:.6}}>{t.tag}</p>
+        </span>
+        {canClose&&<button onClick={onClose} aria-label="close" style={{fontSize:26,opacity:.7,padding:10,minHeight:48}}>×</button>}
+        <button onClick={()=>setLang(l=>l==="en"?"gu":"en")} className={"press "+(lang==="en"?"gu":"")}
+          style={{border:"1px solid rgba(237,231,216,.35)",borderRadius:999,padding:"11px 15px",minHeight:46,
+            fontSize:14,fontWeight:600,color:"var(--paper)"}}>{t.lang}</button>
+      </div>
+      <h2 className={"serif "+(lang==="gu"?"gu":"")} style={{fontSize:31,fontWeight:600,lineHeight:1.15,letterSpacing:"-.02em"}}>{t.findYou}</h2>
+      <p className={lang==="gu"?"gu":""} style={{fontSize:15.5,opacity:.68,marginTop:9,lineHeight:1.55,maxWidth:"42ch"}}>{t.findHint}</p>
+      <input value={q} onChange={e=>setQ(e.target.value)} placeholder={t.searchName} autoFocus
+        className={lang==="gu"?"gu":""}
+        style={{width:"100%",marginTop:18,padding:"15px 16px",fontSize:16.5,background:"rgba(237,231,216,.1)",
+          border:"1px solid rgba(237,231,216,.3)",borderRadius:12,color:"var(--paper)",outline:"none"}}/>
+    </div>
+    <div className="safe-bottom" style={{flex:1,overflowY:"auto",maxWidth:560,width:"100%",margin:"0 auto",paddingLeft:22,paddingRight:22}}>
+      {list.map(p=><button key={p.id} onClick={()=>onPick(p.id)} className="press tap" style={{display:"flex",alignItems:"center",gap:13,
+        width:"100%",padding:"13px 4px",textAlign:"left",borderBottom:"1px solid rgba(237,231,216,.14)"}}>
+        <Face p={p} size={46}/>
+        <span className="name" style={{flex:1,fontSize:17.5,fontWeight:500}}>{p.name}
+          {p.nickname&&<span style={{opacity:.6,fontSize:15}}> “{p.nickname}”</span>}</span>
+        {p.city&&<span style={{fontSize:13,opacity:.6,flexShrink:0}}>{p.city}</span>}
+      </button>)}
+      {!list.length&&<p style={{padding:"40px 0",textAlign:"center",opacity:.55}}>{t.noRes} “{q}”</p>}
+    </div>
+  </div>;
+}
+
+/* ══════════════ MORE ══════════════ */
+function More({t,lang,setLang,onGo,onPick,onLock}){
+  const Item=({icon,label,hint,onClick})=>
+    <button onClick={onClick} className="press tap" style={{display:"flex",alignItems:"center",gap:14,width:"100%",
+      padding:"16px 16px",textAlign:"left",borderRadius:14,marginBottom:9,
+      background:"var(--card)",border:"1px solid var(--rule)",boxShadow:"var(--shadow)"}}>
+      <span style={{fontSize:24,width:34,textAlign:"center",flexShrink:0}}>{icon}</span>
+      <span style={{flex:1,minWidth:0}}>
+        <span className={lang==="gu"?"gu":""} style={{display:"block",fontSize:17.5,fontWeight:600}}>{label}</span>
+        {hint&&<span className={lang==="gu"?"gu":""} style={{display:"block",fontSize:14,color:"var(--ink-3)",marginTop:2}}>{hint}</span>}
+      </span>
+      <span aria-hidden="true" style={{color:"var(--ink-3)",fontSize:22}}>›</span>
+    </button>;
+
+  return <div style={{paddingTop:16}}>
+    <Item icon="🧭" label={t.connect} hint={t.connectHint} onClick={()=>onGo("connect")}/>
+    <Item icon="🏡" label={t.roots} hint={t.rootsHint} onClick={()=>onGo("roots")}/>
+    <Item icon="🕰" label={t.timeline} hint={t.timelineHint} onClick={()=>onGo("timeline")}/>
+    <Item icon="🎲" label={t.quiz} hint={t.quizHint} onClick={()=>onGo("quiz")}/>
+    <Item icon="🖨" label={t.poster} hint={t.posterHint} onClick={()=>onGo("poster")}/>
+    <div style={{height:14}}/>
+    <Item icon="👤" label={t.whoAmI} onClick={onPick}/>
+    <Item icon="🌐" label={t.language} hint={lang==="gu"?"ગુજરાતી":"English"}
+      onClick={()=>setLang(l=>l==="en"?"gu":"en")}/>
+    <Item icon="🔒" label={t.lockFull} hint={t.lockHint} onClick={onLock}/>
+  </div>;
+}
+
+/* ══════════════ APP ══════════════ */
+function App(){
+  const [lang,setLang]=useState(()=>{try{return localStorage.getItem("dv-lang")||"en"}catch{return"en"}});
+  const [meId,setMeId]=useState(()=>{try{return localStorage.getItem("dv-me")||""}catch{return""}});
+  const [tab,setTab]=useState("people");
+  const [screen,setScreen]=useState(null);      /* secondary screens from More */
+  const [treeMode,setTreeMode]=useState("chart");
+  const [openId,setOpenId]=useState(null);
+  const [q,setQ]=useState("");
+  const [pick,setPick]=useState(false);
+  const [pq,setPq]=useState("");
+  const [showPath,setShowPath]=useState(false);
+  const t=TX[lang];
+
+  useEffect(()=>{try{localStorage.setItem("dv-lang",lang)}catch{}},[lang]);
+  useEffect(()=>{if(meId)try{localStorage.setItem("dv-me",meId)}catch{}},[meId]);
+
+  const M=useMemo(()=>{const o={};DATA.forEach(p=>o[p.id]=p);return o},[]);
+  const trees=useMemo(()=>buildTree(DATA),[]);
+  const rel=useCallback(id=>meId?relate(meId,id,M):null,[meId,M]);
+  const me=meId?M[meId]:null;
+
+  const depth=useMemo(()=>{const d={};const f=(id,v=new Set())=>{
+    if(d[id]!==undefined)return d[id];if(v.has(id))return 0;v.add(id);
+    const p=M[id];if(!p||!p.p||!M[p.p]){d[id]=0;return 0}d[id]=f(p.p,v)+1;return d[id]};
+    DATA.forEach(p=>f(p.id));
+    /* Someone who married in has no parent recorded, which would seat them in
+       generation 1 beside the eldest ancestors — a husband listed above his own
+       wife. Place them in their spouse's generation instead. */
+    DATA.forEach(p=>{if((!p.p||!M[p.p])&&p.s&&M[p.s]&&M[p.s].p&&M[M[p.s].p])d[p.id]=d[p.s]});
+    return d},[M]);
+  const maxGen=useMemo(()=>Math.max(...Object.values(depth))+1,[depth]);
+
+  const kidsOf=useCallback(id=>{const p=M[id];if(!p)return[];
+    const set=new Set([id]);if(p.s&&M[p.s])set.add(p.s);
+    return DATA.filter(c=>c.p&&set.has(c.p)).sort(byAge)},[M]);
+
+  const list=useMemo(()=>{
+    const base=q.trim()?DATA.filter(p=>matches(p,q)):DATA;
+    return [...base].sort((a,b)=>(depth[a.id]-depth[b.id])||byAge(a,b)||a.name.localeCompare(b.name));
+  },[q,depth]);
+
+  const pickList=useMemo(()=>{
+    const base=pq.trim()?DATA.filter(p=>matches(p,pq)):DATA;
+    return [...base].sort((a,b)=>a.name.localeCompare(b.name));
+  },[pq]);
+
+  const open=M[openId];
+  const path=useMemo(()=>{
+    if(!showPath||!open||!meId||open.id===meId)return null;
+    return pathBetween(meId,open.id,M);
+  },[showPath,open,meId,M]);
+
+  /* ── going back ───────────────────────────────────────────────
+     Without this the phone's own back button quits the app from wherever you
+     happen to be — open a cousin's page, press back, and the whole register
+     shuts. We keep a small stack of what we opened and push a matching history
+     entry, so back walks out the way you came in: person → list → home tab.
+     The in-app Back buttons go through the same path, so the two can never
+     disagree about where you are.
+     ──────────────────────────────────────────────────────────── */
+  const nav=useRef([]);
+  /* Each entry remembers what it replaced, so hopping cousin to cousin to
+     cousin and pressing back retraces those steps instead of dumping you at
+     the list — there is only one openId, so the stack has to carry the rest. */
+  const pushNav=(kind,prev)=>{
+    nav.current.push({k:kind,prev:prev??null});
+    try{history.pushState({dv:kind},"")}catch{}
+  };
+
+  useEffect(()=>{
+    const onPop=()=>{
+      const e=nav.current.pop();
+      if(!e)return;   /* nothing we pushed — let the gesture leave the app */
+      if(e.k==="person"){setOpenId(e.prev);setShowPath(false)}
+      else if(e.k==="screen")setScreen(e.prev)
+      else if(e.k==="pick")setPick(false)
+      else if(e.k==="tab")setTab("people");
+    };
+    window.addEventListener("popstate",onPop);
+    return()=>window.removeEventListener("popstate",onPop);
+  },[]);
+
+  const goBack=()=>{
+    if(nav.current.length){try{history.back();return}catch{}}
+    setOpenId(null);setScreen(null);setShowPath(false);
+  };
+
+  const goPerson=id=>{pushNav("person",openId);setOpenId(id);setShowPath(false)};
+  const goScreen=k=>{pushNav("screen",screen);setScreen(k)};
+  const goPick=()=>{pushNav("pick");setPick(true);setPq("")};
+
+  /* One history entry covers the whole excursion away from home, so back from
+     any tab returns to People rather than making you press it three times. */
+  const goTab=k=>{
+    if(k===tab)return;
+    if(k==="people"&&(nav.current[nav.current.length-1]||{}).k==="tab"){goBack();return}
+    if(tab==="people"&&k!=="people")pushNav("tab");
+    setTab(k);setScreen(null);
+  };
+
+  const [askLock,setAskLock]=useState(false);
+  const doLock=()=>{
+    try{sessionStorage.removeItem("dv-k")}catch{}
+    /* A page can only close a window it opened itself, so this does nothing in
+       an installed PWA on a phone — it does close a desktop app window, so it
+       is worth trying. Either way the reload drops the decrypted register out
+       of memory and puts the password screen back, which is the part that
+       actually matters. */
+    try{window.close()}catch{}
+    try{location.reload()}catch{}
+  };
+
+  if(!meId||pick)return <Picker t={t} lang={lang} setLang={setLang} list={pickList} q={pq} setQ={setPq}
+    onPick={id=>{setMeId(id);setPq("");if(pick)goBack();}} canClose={!!meId} onClose={goBack}/>;
+
+  if(open)return <Person p={open} t={t} lang={lang} M={M} rel={rel} kidsOf={kidsOf} meId={meId}
+    depth={depth[open.id]} maxGen={maxGen}
+    onBack={goBack} onOpen={goPerson}
+    path={path} showPath={showPath} setShowPath={setShowPath}/>;
+
+  if(screen==="roots")return <Roots t={t} lang={lang} onBack={goBack} onOpen={goPerson}/>;
+  if(screen==="connect")return <Connect t={t} lang={lang} M={M} onBack={goBack} onOpen={goPerson}/>;
+  if(screen==="timeline")return <Timeline t={t} lang={lang} onBack={goBack} onOpen={goPerson}/>;
+  if(screen==="quiz")return <Quiz t={t} lang={lang} M={M} meId={meId} onBack={goBack}/>;
+  if(screen==="poster")return <Poster trees={trees} t={t} lang={lang} onBack={goBack}/>;
+
+  const NAV=[
+    ["people",t.navPeople,<path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6M12 11a4 4 0 100-8 4 4 0 000 8z"/>],
+    ["tree",t.navTree,<path d="M12 3v18M12 8l-6 4M12 8l6 4M12 15l-4 3M12 15l4 3"/>],
+    ["dates",t.navDates,<path d="M3 9h18M7 3v3M17 3v3M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z"/>],
+    ["more",t.navMore,<path d="M4 7h16M4 12h16M4 17h16"/>],
+  ];
+
+  /* The drawn tree needs the whole viewport, so it sits outside the scrolling
+     column rather than inside it. */
+  const chart=tab==="tree"&&treeMode==="chart";
+
+  /* In chart mode the page becomes a fixed-height column: header, then the
+     canvas taking whatever is left. Positioning the canvas absolutely from the
+     top instead would cover the header and eat its taps. */
+  return <div style={chart
+      ? {height:"100vh",display:"flex",flexDirection:"column",overflow:"hidden"}
+      : {minHeight:"100vh"}}>
+    <header className="safe-top safe-x" style={{background:"var(--ink)",color:"var(--paper)",flex:"0 0 auto"}}>
+      <div style={{maxWidth:760,margin:"0 auto",padding:"16px 20px 16px"}}>
+        <div style={{display:"flex",alignItems:"flex-start",gap:12}}>
+          <div style={{flex:1,minWidth:0}}>
+            <h1 className={"serif "+(lang==="gu"?"gu":"")} style={{fontSize:27,fontWeight:600,letterSpacing:"-.02em",lineHeight:1.1}}>{t.brand}</h1>
+            <p style={{fontSize:14,opacity:.62,marginTop:4}}>{DATA.length} {t.people} · {maxGen} {t.gens}</p>
+          </div>
+          <div style={{display:"flex",gap:8,flexShrink:0}}>
+            <button onClick={()=>setLang(l=>l==="en"?"gu":"en")} className={"press "+(lang==="en"?"gu":"")}
+              style={{border:"1px solid rgba(237,231,216,.35)",borderRadius:999,padding:"12px 15px",minHeight:48,
+                fontSize:15,fontWeight:700,color:"var(--paper)",background:"rgba(237,231,216,.08)"}}>
+              {t.lang}</button>
+            {/* The nearest thing to an exit a web app is allowed: it clears the
+                session and puts the password screen back. */}
+            <button onClick={()=>setAskLock(true)} className="press" aria-label={t.lockFull} title={t.lockFull}
+              style={{border:"1px solid rgba(237,231,216,.35)",borderRadius:999,width:48,minHeight:48,
+                fontSize:19,color:"var(--paper)",background:"rgba(237,231,216,.08)",
+                display:"flex",alignItems:"center",justifyContent:"center"}}>🔒</button>
+          </div>
+        </div>
+
+        <button onClick={goPick} className="press tap" style={{display:"flex",alignItems:"center",gap:13,width:"100%",
+          marginTop:16,padding:"12px 14px",textAlign:"left",borderRadius:12,
+          background:"rgba(237,231,216,.09)",border:"1px solid rgba(237,231,216,.22)"}}>
+          <Face p={me} size={44} ring="var(--marigold)"/>
+          <span style={{flex:1,minWidth:0}}>
+            <span className={lang==="gu"?"gu":""} style={{display:"block",fontSize:12.5,letterSpacing:".06em",opacity:.68}}>{t.youAre}</span>
+            <span className="name" style={{display:"block",fontSize:17.5,fontWeight:700,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{me.name}</span>
+          </span>
+          <span className={lang==="gu"?"gu":""} style={{fontSize:15,color:"var(--marigold)",fontWeight:700,flexShrink:0}}>{t.change}</span>
+        </button>
+      </div>
+    </header>
+
+    {chart&&<div style={{flex:1,position:"relative",minHeight:0,
+      marginBottom:"calc(var(--safe-b) + var(--nav-h))"}}>
+      <TreeChart trees={trees} pm={M} rel={rel} lang={lang} meId={meId} onOpen={goPerson} t={t}/>
+    </div>}
+
+    <main className="safe-x above-nav" style={{display:chart?"none":"block"}}>
+      <div style={{maxWidth:760,margin:"0 auto",padding:"0 20px"}}>
+        {tab==="people"&&<>
+          <input value={q} onChange={e=>setQ(e.target.value)} placeholder={t.searchAll}
+            className={lang==="gu"?"gu":""}
+            style={{width:"100%",margin:"16px 0 12px",padding:"15px 16px",fontSize:16.5,minHeight:52,
+              background:"var(--card)",border:"1px solid var(--rule)",borderRadius:12,outline:"none",
+              boxShadow:"var(--shadow)"}}/>
+          {list.map(p=><Row key={p.id} p={p} r={rel(p.id)} lang={lang} me={p.id===meId} onOpen={()=>goPerson(p.id)}/>)}
+          {!list.length&&<Empty lang={lang}>{t.noRes} “{q}”</Empty>}
+        </>}
+
+        {tab==="tree"&&<div style={{paddingTop:16}}>
+          {treeMode==="list"&&trees.map((n,i)=><Branch key={i} n={n} depth={0} rel={rel} lang={lang} meId={meId} onOpen={goPerson}/>)}
+        </div>}
+
+        {tab==="dates"&&<Dates t={t} lang={lang} rel={rel} onOpen={goPerson}/>}
+
+        {tab==="more"&&<More t={t} lang={lang} setLang={setLang} onGo={goScreen} onPick={goPick} onLock={()=>setAskLock(true)}/>}
+      </div>
+    </main>
+
+    {/* chart / list switch, floating above the tree */}
+    {tab==="tree"&&<div style={{position:"fixed",left:"50%",transform:"translateX(-50%)",
+      bottom:"calc(var(--safe-b) + var(--nav-h) + 14px)",zIndex:65,display:"flex",gap:0,
+      background:"var(--card)",border:"1px solid var(--rule)",borderRadius:999,padding:4,
+      boxShadow:"var(--shadow-lg)"}}>
+      {[["chart",t.chart],["list",t.listView]].map(([k,label])=>
+        <button key={k} onClick={()=>setTreeMode(k)} className={lang==="gu"?"gu":""}
+          style={{padding:"10px 22px",minHeight:44,borderRadius:999,fontSize:15,fontWeight:700,
+            background:treeMode===k?"var(--ink)":"transparent",
+            color:treeMode===k?"var(--paper)":"var(--ink-3)"}}>{label}</button>)}
+    </div>}
+
+    {askLock&&<Confirm t={t} lang={lang} title={t.lockAsk} hint={t.lockAskHint}
+      yes={t.lockYes} onYes={doLock} onNo={()=>setAskLock(false)}/>}
+
+    <nav className="nav">
+      <div className="nav-inner">
+        {NAV.map(([k,label,icon])=>
+          <button key={k} data-on={tab===k?"1":"0"} onClick={()=>goTab(k)}
+            className={lang==="gu"?"gu":""}>
+            <svg viewBox="0 0 24 24">{icon}</svg>
+            {label}
+          </button>)}
+      </div>
+    </nav>
+  </div>;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<Root/>);
+</script>
+<script>
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  });
+}
 </script>
 </body>
 </html>
